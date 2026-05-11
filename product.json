@@ -7,7 +7,11 @@
 	"licenseName": "MIT",
 	"licenseUrl": "https://github.com/gitpod-io/openvscode-server/blob/main/LICENSE.txt",
 	"serverLicenseUrl": "https://github.com/gitpod-io/openvscode-server/blob/main/LICENSE.txt",
-	"serverGreeting": [],
+	"serverGreeting": [
+		"Welcome to VSCode Lab!",
+		"Enhancing your development experience with a premium, cloud-ready IDE.",
+		"Powered by Antigravity & Gitpod."
+	],
 	"serverLicense": [],
 	"serverLicensePrompt": "",
 	"serverApplicationName": "openvscode-server",

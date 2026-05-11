@@ -18,7 +18,25 @@ Luckily, in 2019 the VS Code team started to refactor its architecture to suppor
 
 At Gitpod, we've been asked a lot about how we do it. So we thought we might as well share the minimal set of changes needed so people can rely on the latest version of VS Code, have a straightforward upgrade path and low maintenance effort.
 
-## Getting started
+### Getting started
+
+#### Premium Setup (Recommended for Mac)
+
+We've added a premium setup script to handle all dependencies and compilation for you:
+
+```bash
+./setup.sh
+```
+
+This will:
+1. Install all npm dependencies.
+2. Compile the server.
+3. Download built-in extensions.
+
+Once finished, start the server with:
+```bash
+./scripts/code-server.sh --without-connection-token
+```
 
 ### Docker
 
