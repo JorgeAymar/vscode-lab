@@ -36,3 +36,10 @@ product.overrides.json
 vscode-telemetry-docs/
 test-output.json
 /Users/jorgesaymar/Desktop/open-vscode-server/coder/data/
+
+# Coder OSS runtime secrets (never commit)
+coder/data/.gatekeeper-token
+coder/data/.owner-password
+coder/data/cache/
+coder/bin/coder
+coder/bin/coder.zip
