@@ -16,7 +16,8 @@ import {
   Brain,
   Layers,
   ChevronRight,
-  User
+  User,
+  Activity
 } from "lucide-react";
 
 export default function AIAssistant() {

@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import ConfirmDialog from "@/components/ConfirmDialog";
+import UserMenu from "@/components/UserMenu";
 import {
   Users as UsersIcon,
   UserCheck,
@@ -10,6 +11,7 @@ import {
   MoreHorizontal,
   Trash2,
   Search,
+  Pencil,
 } from "lucide-react";
 
 type User = {
@@ -17,11 +19,27 @@ type User = {
   name: string | null;
   email: string;
   role: string;
+  language?: string | null;
   createdAt: string;
   _count: { projects: number; logs: number };
 };
 
-const ROLES = ["user", "qa", "deployer", "admin"];
+const ROLES = ["developer", "qa", "deployer", "admin"];
+const ROLE_LABELS: Record<string, string> = {
+  developer: "Developer",
+  qa: "QA",
+  deployer: "Deployer",
+  admin: "Admin",
+  user: "User", // legacy rows
+};
+const roleLabel = (r: string) => ROLE_LABELS[r] || r;
+const LANGUAGES = [
+  { code: "en", label: "English" },
+  { code: "es", label: "Español" },
+  { code: "pt", label: "Português" },
+  { code: "fr", label: "Français" },
+  { code: "de", label: "Deutsch" },
+];
 
 type Tab = "all" | "pending";
 
@@ -59,10 +77,46 @@ export default function UsersClient({ initialUsers }: { initialUsers: User[] }) 
   const [roleFilter, setRoleFilter] = useState<string>("");
   const [filterOpen, setFilterOpen] = useState(false);
   const [showInvite, setShowInvite] = useState(false);
-  const [form, setForm] = useState({ name: "", email: "", password: "", role: "user" });
+  const [form, setForm] = useState({ name: "", email: "", password: "", role: "developer" });
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+  const [showInviteEmail, setShowInviteEmail] = useState(false);
+  const [emailForm, setEmailForm] = useState({ email: "", role: "developer" });
+  const [emailSending, setEmailSending] = useState(false);
+  const [emailMsg, setEmailMsg] = useState<{ kind: "success" | "error"; text: string } | null>(null);
+
+  async function sendInviteByEmail(e: React.FormEvent) {
+    e.preventDefault();
+    setEmailSending(true);
+    setEmailMsg(null);
+    try {
+      const res = await fetch("/api/admin/invitations", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(emailForm),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setEmailMsg({ kind: "error", text: data.error || "Failed to send invitation" });
+        return;
+      }
+      if (data.emailSent) {
+        setEmailMsg({ kind: "success", text: `Invitation sent to ${emailForm.email}` });
+      } else if (data.inviteLink) {
+        setEmailMsg({
+          kind: "success",
+          text: `SMTP not configured. Share this link: ${data.inviteLink}`,
+        });
+      }
+      setEmailForm({ email: "", role: "developer" });
+    } catch {
+      setEmailMsg({ kind: "error", text: "Network error" });
+    } finally {
+      setEmailSending(false);
+    }
+  }
   const [deleteTarget, setDeleteTarget] = useState<User | null>(null);
+  const [editTarget, setEditTarget] = useState<User | null>(null);
   const [page, setPage] = useState(1);
   const PAGE_SIZE = 8;
 
@@ -112,7 +166,7 @@ export default function UsersClient({ initialUsers }: { initialUsers: User[] }) 
         { ...data, _count: { projects: 0, logs: 0 } },
         ...prev,
       ]);
-      setForm({ name: "", email: "", password: "", role: "user" });
+      setForm({ name: "", email: "", password: "", role: "developer" });
       setShowInvite(false);
     } catch {
       setError("Network error");
@@ -140,10 +194,27 @@ export default function UsersClient({ initialUsers }: { initialUsers: User[] }) 
     setUsers((prev) => prev.map((u) => (u.id === id ? { ...u, role } : u)));
   }
 
+  async function saveEdit(patch: { name: string; role: string; language: string }) {
+    if (!editTarget) return;
+    const res = await fetch("/api/admin/users", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ userId: editTarget.id, ...patch }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(data?.error || `Save failed (${res.status})`);
+    }
+    setUsers((prev) =>
+      prev.map((u) => (u.id === editTarget.id ? { ...u, ...patch } : u)),
+    );
+    setEditTarget(null);
+  }
+
   return (
     <div className="min-h-screen bg-[#f4f5fb]">
       {/* Top bar */}
-      <header className="h-[64px] px-8 flex items-center bg-[#f4f5fb]">
+      <header className="h-[64px] px-8 flex items-center justify-between bg-[#f4f5fb] gap-4">
         <div className="relative w-[420px]">
           <Search
             className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
@@ -157,6 +228,7 @@ export default function UsersClient({ initialUsers }: { initialUsers: User[] }) 
             className="w-full h-10 pl-11 pr-4 bg-white border border-slate-200 rounded-lg text-[14px] text-slate-700 outline-none focus:ring-2 focus:ring-[#2563eb]/20 focus:border-[#2563eb] transition-all"
           />
         </div>
+        <UserMenu />
       </header>
 
       <main className="px-8 pb-12 pt-2">
@@ -254,6 +326,12 @@ export default function UsersClient({ initialUsers }: { initialUsers: User[] }) 
               )}
             </div>
             <button
+              onClick={() => setShowInviteEmail(true)}
+              className="h-10 px-4 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 rounded-lg text-[13px] font-semibold transition-all"
+            >
+              Invite by Email
+            </button>
+            <button
               onClick={() => setShowInvite(true)}
               className="h-10 px-5 bg-[#2563eb] hover:bg-[#1d4ed8] text-white rounded-lg text-[13px] font-semibold shadow-sm transition-all"
             >
@@ -323,6 +401,7 @@ export default function UsersClient({ initialUsers }: { initialUsers: User[] }) 
                       <div className="text-right">
                         <RowActions
                           user={u}
+                          onEdit={() => setEditTarget(u)}
                           onChangeRole={(r) => changeRole(u.id, r)}
                           onDelete={() => setDeleteTarget(u)}
                         />
@@ -455,6 +534,88 @@ export default function UsersClient({ initialUsers }: { initialUsers: User[] }) 
         </div>
       )}
 
+      {/* Invite by Email modal */}
+      {showInviteEmail && (
+        <div
+          className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              setShowInviteEmail(false);
+              setEmailMsg(null);
+            }
+          }}
+        >
+          <form
+            onSubmit={sendInviteByEmail}
+            className="bg-white rounded-2xl p-7 shadow-2xl w-[460px] max-w-[92vw] border border-slate-200"
+          >
+            <h2 className="text-[20px] font-bold text-slate-900 mb-1">
+              Invite by Email
+            </h2>
+            <p className="text-[13px] text-slate-500 mb-5">
+              Send an invitation link to a new member by email. They&apos;ll set their own password.
+            </p>
+            <div className="space-y-4">
+              <Field label="Email">
+                <input
+                  required
+                  type="email"
+                  value={emailForm.email}
+                  onChange={(e) =>
+                    setEmailForm((p) => ({ ...p, email: e.target.value }))
+                  }
+                  placeholder="teammate@company.com"
+                  className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-lg text-[14px] outline-none focus:ring-2 focus:ring-[#2563eb]/20 focus:border-[#2563eb]"
+                />
+              </Field>
+              <Field label="Role">
+                <select
+                  value={emailForm.role}
+                  onChange={(e) =>
+                    setEmailForm((p) => ({ ...p, role: e.target.value }))
+                  }
+                  className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-lg text-[14px] outline-none focus:ring-2 focus:ring-[#2563eb]/20 focus:border-[#2563eb]"
+                >
+                  {ROLES.map((r) => (
+                    <option key={r} value={r}>
+                      {r}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+            </div>
+            {emailMsg && (
+              <p
+                className={`mt-3 text-[12px] font-medium break-all ${
+                  emailMsg.kind === "success" ? "text-emerald-600" : "text-red-600"
+                }`}
+              >
+                {emailMsg.text}
+              </p>
+            )}
+            <div className="flex justify-end gap-2 mt-6">
+              <button
+                type="button"
+                onClick={() => {
+                  setShowInviteEmail(false);
+                  setEmailMsg(null);
+                }}
+                className="h-10 px-4 border border-slate-200 rounded-lg text-[13px] font-medium text-slate-600 hover:bg-slate-50"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={emailSending}
+                className="h-10 px-5 bg-[#2563eb] hover:bg-[#1d4ed8] disabled:opacity-50 text-white rounded-lg text-[13px] font-semibold"
+              >
+                {emailSending ? "Sending…" : "Send Invitation"}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
       <ConfirmDialog
         open={!!deleteTarget}
         title="Remove user"
@@ -464,6 +625,129 @@ export default function UsersClient({ initialUsers }: { initialUsers: User[] }) 
         onConfirm={() => deleteUser(deleteTarget!.id)}
         onCancel={() => setDeleteTarget(null)}
       />
+
+      {editTarget && (
+        <EditUserModal
+          user={editTarget}
+          onClose={() => setEditTarget(null)}
+          onSave={saveEdit}
+        />
+      )}
+    </div>
+  );
+}
+
+function EditUserModal({
+  user,
+  onClose,
+  onSave,
+}: {
+  user: User;
+  onClose: () => void;
+  onSave: (patch: { name: string; role: string; language: string }) => Promise<void>;
+}) {
+  const [name, setName] = useState(user.name || "");
+  const [role, setRole] = useState(user.role);
+  const [language, setLanguage] = useState(user.language || "en");
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    setSaving(true);
+    setError(null);
+    try {
+      await onSave({ name, role, language });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Save failed");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <div
+      className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <form
+        onSubmit={submit}
+        className="bg-white rounded-2xl p-7 shadow-2xl w-[500px] max-w-[92vw] border border-slate-200"
+      >
+        <h2 className="text-[20px] font-bold text-slate-900 mb-1">Edit User</h2>
+        <p className="text-[13px] text-slate-500 mb-5">{user.email}</p>
+
+        <div className="space-y-4">
+          <div>
+            <label className="block text-[12px] font-semibold text-slate-700 mb-1.5">
+              Name
+            </label>
+            <input
+              required
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Full name"
+              className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-lg text-[14px] outline-none focus:ring-2 focus:ring-[#2563eb]/20 focus:border-[#2563eb]"
+            />
+          </div>
+
+          <div>
+            <label className="block text-[12px] font-semibold text-slate-700 mb-1.5">
+              Role
+            </label>
+            <select
+              value={role}
+              onChange={(e) => setRole(e.target.value)}
+              className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-lg text-[14px] outline-none focus:ring-2 focus:ring-[#2563eb]/20 focus:border-[#2563eb] capitalize"
+            >
+              {ROLES.map((r) => (
+                <option key={r} value={r}>
+                  {r}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-[12px] font-semibold text-slate-700 mb-1.5">
+              Language
+            </label>
+            <select
+              value={language}
+              onChange={(e) => setLanguage(e.target.value)}
+              className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-lg text-[14px] outline-none focus:ring-2 focus:ring-[#2563eb]/20 focus:border-[#2563eb]"
+            >
+              {LANGUAGES.map((l) => (
+                <option key={l.code} value={l.code}>
+                  {l.label}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        {error && (
+          <p className="mt-3 text-[12px] font-medium text-red-600">{error}</p>
+        )}
+        <div className="flex justify-end gap-2 mt-6">
+          <button
+            type="button"
+            onClick={onClose}
+            className="h-10 px-4 border border-slate-200 rounded-lg text-[13px] font-medium text-slate-600 hover:bg-slate-50"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            disabled={saving}
+            className="h-10 px-5 bg-[#2563eb] hover:bg-[#1d4ed8] disabled:opacity-50 text-white rounded-lg text-[13px] font-semibold"
+          >
+            {saving ? "Saving…" : "Save Changes"}
+          </button>
+        </div>
+      </form>
     </div>
   );
 }
@@ -549,10 +833,12 @@ function Field({
 
 function RowActions({
   user,
+  onEdit,
   onChangeRole,
   onDelete,
 }: {
   user: User;
+  onEdit: () => void;
   onChangeRole: (role: string) => void;
   onDelete: () => void;
 }) {
@@ -571,9 +857,20 @@ function RowActions({
             className="fixed inset-0 z-10"
             onClick={() => setOpen(false)}
           />
-          <div className="absolute right-0 mt-1 w-[180px] bg-white border border-slate-200 rounded-lg shadow-lg z-20 p-1">
+          <div className="absolute right-0 mt-1 w-[200px] bg-white border border-slate-200 rounded-lg shadow-lg z-20 p-1">
+            <button
+              onClick={() => {
+                onEdit();
+                setOpen(false);
+              }}
+              className="w-full text-left px-3 py-2 rounded-md text-[13px] text-slate-700 hover:bg-slate-50 flex items-center gap-2 font-medium"
+            >
+              <Pencil size={13} />
+              Edit user
+            </button>
+            <div className="my-1 border-t border-slate-100" />
             <p className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-400">
-              Change role
+              Quick role change
             </p>
             {ROLES.map((r) => (
               <button

@@ -7,9 +7,10 @@ export function getUserDir(email: string): string {
   return path.join(LABS_BASE, email.split("@")[0]);
 }
 
-export function getProjectDir(email: string, projectName: string): string {
-  const safeName = projectName.trim().replace(/[^a-zA-Z0-9_-]/g, "-").slice(0, 64);
-  return path.join(getUserDir(email), safeName);
+export function getProjectDir(email: string, projectId: string): string {
+  // Folder name is the project's cuid (stable, unique, filesystem-safe).
+  // Display name is kept only in DB.
+  return path.join(getUserDir(email), projectId);
 }
 
 export function ensureDir(dir: string): void {

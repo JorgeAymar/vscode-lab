@@ -1,0 +1,7 @@
+export CODER_PG_CONNECTION_URL="postgresql://agency_user:agency_password@localhost:5444/coder?sslmode=disable"
+export CODER_HTTP_ADDRESS="127.0.0.1:7080"
+export CODER_ACCESS_URL="http://127.0.0.1:7080"
+export CODER_CACHE_DIRECTORY="/Users/jorgesaymar/Desktop/open-vscode-server/coder/data/cache"
+export CODER_TELEMETRY="false"
+export CODER_MAX_ADMIN_TOKEN_LIFETIME="8760h"
+export DOCKER_HOST="unix:///Users/jorgesaymar/.docker/run/docker.sock"

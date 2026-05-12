@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" role="img" aria-label="VSCode Lab icon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="55%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.20"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soft" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="0.6"/>
+    </filter>
+  </defs>
+
+  <!-- Card (no border-radius for iOS — iOS masks it) -->
+  <rect x="0" y="0" width="180" height="180" fill="url(#bg)"/>
+  <rect x="0" y="0" width="180" height="180" fill="url(#sheen)"/>
+
+  <!-- Code brackets -->
+  <g fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" filter="url(#soft)">
+    <polyline points="68,62 40,90 68,118"/>
+    <polyline points="112,62 140,90 112,118"/>
+  </g>
+
+  <!-- Slash -->
+  <line x1="102" y1="56" x2="78" y2="124" stroke="#ffffff" stroke-width="9" stroke-linecap="round" opacity="0.94"/>
+
+  <!-- Lab accent -->
+  <circle cx="148" cy="38" r="11" fill="#fbbf24"/>
+  <circle cx="148" cy="38" r="11" fill="#ffffff" fill-opacity="0.18"/>
+</svg>

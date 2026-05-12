@@ -3,6 +3,7 @@ import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { validateEmail } from "@/lib/validation";
+import { sendInvitationEmail } from "@/lib/mail";
 import crypto from "crypto";
 
 export async function POST(req: NextRequest) {
@@ -20,9 +21,9 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: emailError }, { status: 400 });
   }
 
-  const validRoles = ["user", "admin"];
+  const validRoles = ["user", "developer", "qa", "deployer", "admin"];
   if (role && !validRoles.includes(role)) {
-    return NextResponse.json({ error: "Role must be 'user' or 'admin'" }, { status: 400 });
+    return NextResponse.json({ error: "Invalid role" }, { status: 400 });
   }
 
   const token = crypto.randomBytes(32).toString("hex");
@@ -40,11 +41,35 @@ export async function POST(req: NextRequest) {
       }
     });
 
-    // In a real app, send email here
-    const inviteLink = `${process.env.NEXTAUTH_URL}/register?token=${token}`;
-    console.log(`[INVITE] Link generated for ${email}: ${inviteLink}`);
+    const baseUrl =
+      process.env.NEXTAUTH_URL ||
+      req.headers.get("origin") ||
+      `http://${req.headers.get("host")}`;
+    const inviteLink = `${baseUrl}/register?token=${token}`;
 
-    return NextResponse.json({ invitation, inviteLink });
+    let emailSent = false;
+    let emailError: string | null = null;
+    if (process.env.SMTP_HOST) {
+      try {
+        const inviter = await prisma.user.findUnique({
+          where: { id: session.user.id },
+          select: { name: true, email: true },
+        });
+        await sendInvitationEmail(email, inviteLink, {
+          inviterName: inviter?.name || inviter?.email || "Your team",
+          role: invitation.role,
+          expiresAt: invitation.expiresAt,
+        });
+        emailSent = true;
+      } catch (e) {
+        emailError = e instanceof Error ? e.message : "Send failed";
+        console.error("[INVITE] email send failed:", emailError);
+      }
+    } else {
+      console.log(`[INVITE] SMTP not configured. Link for ${email}: ${inviteLink}`);
+    }
+
+    return NextResponse.json({ invitation, inviteLink, emailSent, emailError });
   } catch (error) {
     console.error("Error creating invitation:", error);
     return NextResponse.json({ error: "Invitation already exists or invalid data" }, { status: 500 });

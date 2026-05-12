@@ -1,6 +1,6 @@
 import { DefaultSession } from "next-auth";
 
-export type Role = "admin" | "qa" | "deployer" | "user";
+export type Role = "admin" | "qa" | "deployer" | "developer" | "user";
 
 export interface SessionUser {
   id: string;

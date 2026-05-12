@@ -3,6 +3,9 @@
 import { useState, useEffect, useRef, useMemo } from "react";
 import { useSession } from "next-auth/react";
 import ConfirmDialog from "@/components/ConfirmDialog";
+import UserMenu from "@/components/UserMenu";
+import { useT } from "@/context/LanguageContext";
+import type { Dictionary } from "@/lib/i18n/dictionaries";
 import {
   Plus,
   Search,
@@ -10,9 +13,6 @@ import {
   ArrowDownWideNarrow,
   Clock,
   TerminalSquare,
-  LayoutDashboard,
-  Database,
-  GitMerge,
   Trash2,
   ExternalLink,
 } from "lucide-react";
@@ -20,90 +20,73 @@ import {
 type RawProject = {
   id: string;
   name: string;
+  description: string | null;
   path: string;
   status: string;
   createdAt: string;
-  instances: { url: string | null; port: number }[];
+  instances: { port: number }[];
   isShared?: boolean;
   sharedBy?: string;
 };
 
-type StatusKey = "Live" | "Deploying" | "Paused";
+type StatusKey = "live" | "deploying" | "paused";
 
 type EnrichedProject = RawProject & {
-  statusLabel: StatusKey;
-  environment: string;
+  statusKey: StatusKey;
   description: string;
-  stack: string[];
-  icon: typeof TerminalSquare;
   updatedLabel: string;
 };
 
-const STACK_POOL = [
-  ["TypeScript", "Node.js", "AWS ECS"],
-  ["React", "Next.js", "Vercel"],
-  ["Go", "PostgreSQL", "Docker"],
-  ["TypeScript", "Apollo", "Kubernetes"],
-  ["Python", "FastAPI", "Redis"],
-  ["Rust", "Tokio", "gRPC"],
-];
-
-const ICON_POOL = [TerminalSquare, LayoutDashboard, Database, GitMerge];
-const ENV_POOL = ["Production Environment", "Staging Environment", "Development Environment"];
-
-function relativeTime(iso: string): string {
+function relativeTime(iso: string, t: Dictionary): string {
   const then = new Date(iso).getTime();
-  if (Number.isNaN(then)) return "Recently";
+  if (Number.isNaN(then)) return t.projects.relativeRecently;
   const diff = Math.max(0, Date.now() - then);
   const m = Math.floor(diff / 60_000);
-  if (m < 1) return "Just now";
-  if (m < 60) return `Updated ${m}m ago`;
+  if (m < 1) return t.projects.relativeJustNow;
+  if (m < 60) return t.projects.relativeMinutes.replace("{n}", String(m));
   const h = Math.floor(m / 60);
-  if (h < 24) return `Updated ${h}h ago`;
+  if (h < 24) return t.projects.relativeHours.replace("{n}", String(h));
   const d = Math.floor(h / 24);
-  return `Updated ${d}d ago`;
+  return t.projects.relativeDays.replace("{n}", String(d));
 }
 
-function statusFromProject(p: RawProject, idx: number): StatusKey {
+function statusFromProject(p: RawProject): StatusKey {
   const s = (p.status || "").toLowerCase();
-  if (s === "running" || s === "active") return "Live";
-  if (s === "deploying" || s === "starting") return "Deploying";
-  if (s === "paused" || s === "stopped" || s === "offline") return "Paused";
-  return (["Live", "Deploying", "Paused"] as StatusKey[])[idx % 3];
+  if (s === "running" || s === "active") return "live";
+  if (s === "deploying" || s === "starting") return "deploying";
+  return "paused";
 }
 
-function enrich(p: RawProject, idx: number): EnrichedProject {
+function enrich(p: RawProject, t: Dictionary): EnrichedProject {
   return {
     ...p,
-    statusLabel: statusFromProject(p, idx),
-    environment: ENV_POOL[idx % ENV_POOL.length],
-    description:
-      "Core service workspace. Connected to the team cluster registry for collaborative deployments and shared dependencies.",
-    stack: STACK_POOL[idx % STACK_POOL.length],
-    icon: ICON_POOL[idx % ICON_POOL.length],
-    updatedLabel: relativeTime(p.createdAt),
+    statusKey: statusFromProject(p),
+    description: p.description || t.projects.noDescription,
+    updatedLabel: relativeTime(p.createdAt, t),
   };
 }
 
 const STATUS_STYLES: Record<StatusKey, string> = {
-  Live: "bg-emerald-50 text-emerald-700 border-emerald-100",
-  Deploying: "bg-blue-50 text-blue-700 border-blue-100",
-  Paused: "bg-slate-100 text-slate-500 border-slate-200",
+  live: "bg-emerald-50 text-emerald-700 border-emerald-100",
+  deploying: "bg-blue-50 text-blue-700 border-blue-100",
+  paused: "bg-slate-100 text-slate-500 border-slate-200",
 };
 
 const STATUS_DOT: Record<StatusKey, string> = {
-  Live: "bg-emerald-500",
-  Deploying: "bg-blue-500",
-  Paused: "bg-slate-400",
+  live: "bg-emerald-500",
+  deploying: "bg-blue-500",
+  paused: "bg-slate-400",
 };
 
 export default function ProjectsPage() {
   const { data: session } = useSession();
+  const t = useT();
   const [projects, setProjects] = useState<RawProject[]>([]);
   const [loading, setLoading] = useState(true);
   const [creating, setCreating] = useState(false);
   const [showForm, setShowForm] = useState(false);
   const [newName, setNewName] = useState("");
+  const [newDescription, setNewDescription] = useState("");
   const [error, setError] = useState("");
   const [filter, setFilter] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
@@ -138,18 +121,22 @@ export default function ProjectsPage() {
       const res = await fetch("/api/projects", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: newName.trim() }),
+        body: JSON.stringify({
+          name: newName.trim(),
+          description: newDescription.trim(),
+        }),
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || "Failed to create");
+        setError(data.error || t.projects.failedToCreate);
         return;
       }
       setNewName("");
+      setNewDescription("");
       setShowForm(false);
       await load();
     } catch {
-      setError("Network error");
+      setError(t.projects.networkError);
     } finally {
       setCreating(false);
     }
@@ -158,9 +145,9 @@ export default function ProjectsPage() {
   const enriched = useMemo(
     () =>
       projects
-        .map((p, i) => enrich(p, i))
+        .map((p) => enrich(p, t))
         .filter((p) => p.name.toLowerCase().includes(filter.toLowerCase())),
-    [projects, filter],
+    [projects, filter, t],
   );
 
   return (
@@ -174,11 +161,11 @@ export default function ProjectsPage() {
           />
           <input
             type="text"
-            placeholder="Search..."
+            placeholder={t.projects.searchPlaceholder}
             className="w-full h-10 pl-11 pr-4 bg-white border border-slate-200 rounded-lg text-[14px] text-slate-700 outline-none focus:ring-2 focus:ring-[#2563eb]/20 focus:border-[#2563eb] transition-all"
           />
         </div>
-        <nav className="flex items-center gap-8">
+        <nav className="flex items-center gap-8 flex-1">
           <a href="#" className="text-[14px] font-semibold text-slate-700 hover:text-[#2563eb] transition-colors">
             Docs
           </a>
@@ -186,6 +173,7 @@ export default function ProjectsPage() {
             Community
           </a>
         </nav>
+        <UserMenu />
       </header>
 
       <main className="px-8 pt-12 pb-12">
@@ -193,10 +181,10 @@ export default function ProjectsPage() {
         <div className="flex items-start justify-between gap-6 mb-10">
           <div>
             <h1 className="text-[36px] font-bold text-slate-900 tracking-tight leading-[1.1]">
-              Projects Hub
+              {t.projects.title}
             </h1>
             <p className="text-[15px] text-slate-500 mt-2">
-              Manage and monitor your active deployments and workspaces.
+              {t.projects.subtitle}
             </p>
           </div>
           <div className="flex items-center gap-3 shrink-0">
@@ -209,7 +197,7 @@ export default function ProjectsPage() {
                 type="text"
                 value={filter}
                 onChange={(e) => setFilter(e.target.value)}
-                placeholder="Filter projects..."
+                placeholder={t.projects.filterPlaceholder}
                 className="w-full h-12 pl-10 pr-3 bg-white border border-slate-200 rounded-xl text-[13px] text-slate-700 outline-none focus:ring-2 focus:ring-[#2563eb]/20 focus:border-[#2563eb] transition-all"
               />
             </div>
@@ -218,7 +206,7 @@ export default function ProjectsPage() {
               className="h-12 px-6 bg-[#2563eb] hover:bg-[#1d4ed8] text-white rounded-xl text-[14px] font-semibold shadow-sm transition-all flex items-center gap-2"
             >
               <Plus size={18} strokeWidth={2.5} />
-              New Project
+              {t.projects.newProject}
             </button>
           </div>
         </div>
@@ -226,7 +214,7 @@ export default function ProjectsPage() {
         {/* Filter chips row */}
         <div className="flex items-center justify-between mb-8 pb-6 border-b border-slate-200/70">
           <div className="flex items-center gap-3">
-            {["Status", "Tech Stack", "Owner"].map((label) => (
+            {[t.projects.statusFilter, t.projects.techStackFilter, t.projects.ownerFilter].map((label) => (
               <button
                 key={label}
                 className="h-9 px-4 bg-white border border-slate-200 rounded-lg text-[13px] font-medium text-slate-700 hover:bg-slate-50 transition-all flex items-center gap-2 shadow-sm"
@@ -238,7 +226,7 @@ export default function ProjectsPage() {
           </div>
           <button className="text-[13px] font-medium text-slate-600 hover:text-slate-900 transition-colors flex items-center gap-2">
             <ArrowDownWideNarrow size={15} />
-            Sort by Activity
+            {t.projects.sortByActivity}
           </button>
         </div>
 
@@ -255,18 +243,15 @@ export default function ProjectsPage() {
               className="bg-white rounded-2xl p-7 shadow-2xl w-[480px] max-w-[92vw] border border-slate-200"
             >
               <div className="mb-5">
-                <h2 className="text-[20px] font-bold text-slate-900">New Project</h2>
-                <p className="text-[13px] text-slate-500 mt-1">
-                  Spin up a fresh workspace in your lab.
-                </p>
+                <h2 className="text-[20px] font-bold text-slate-900">{t.projects.newProject}</h2>
               </div>
               <label className="block text-[12px] font-semibold text-slate-700 mb-1.5">
-                Project name
+                {t.projects.nameLabel}
               </label>
               <input
                 ref={inputRef}
                 type="text"
-                placeholder="e.g. payment-gateway-v2"
+                placeholder={t.projects.namePlaceholder}
                 value={newName}
                 onChange={(e) => {
                   setNewName(e.target.value);
@@ -274,6 +259,18 @@ export default function ProjectsPage() {
                 }}
                 disabled={creating}
                 className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-lg text-[14px] outline-none focus:ring-2 focus:ring-[#2563eb]/20 focus:border-[#2563eb]"
+              />
+              <label className="block text-[12px] font-semibold text-slate-700 mb-1.5 mt-4">
+                {t.projects.descriptionLabel}
+              </label>
+              <textarea
+                placeholder={t.projects.descriptionPlaceholder}
+                value={newDescription}
+                onChange={(e) => setNewDescription(e.target.value)}
+                disabled={creating}
+                rows={3}
+                maxLength={500}
+                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-lg text-[14px] outline-none focus:ring-2 focus:ring-[#2563eb]/20 focus:border-[#2563eb] resize-none"
               />
               {error && (
                 <p className="mt-2 text-[12px] font-medium text-red-600">{error}</p>
@@ -284,14 +281,14 @@ export default function ProjectsPage() {
                   onClick={() => setShowForm(false)}
                   className="h-10 px-4 border border-slate-200 rounded-lg text-[13px] font-medium text-slate-600 hover:bg-slate-50 transition-all"
                 >
-                  Cancel
+                  {t.projects.cancel}
                 </button>
                 <button
                   type="submit"
                   disabled={creating || !newName.trim()}
                   className="h-10 px-5 bg-[#2563eb] hover:bg-[#1d4ed8] disabled:opacity-50 text-white rounded-lg text-[13px] font-semibold transition-all"
                 >
-                  {creating ? "Creating…" : "Create Project"}
+                  {creating ? t.projects.creating : t.projects.create}
                 </button>
               </div>
             </form>
@@ -313,22 +310,22 @@ export default function ProjectsPage() {
             <div className="w-14 h-14 rounded-2xl bg-[#e0e7ff] flex items-center justify-center text-[#2563eb] mx-auto mb-4">
               <TerminalSquare size={24} />
             </div>
-            <p className="text-[15px] font-semibold text-slate-700 mb-1">No projects yet</p>
+            <p className="text-[15px] font-semibold text-slate-700 mb-1">{t.projects.noProjects}</p>
             <p className="text-[13px] text-slate-500 mb-5">
-              Spin up your first workspace to get started.
+              {t.projects.noProjectsHint}
             </p>
             <button
               onClick={() => setShowForm(true)}
               className="h-10 px-5 bg-[#2563eb] hover:bg-[#1d4ed8] text-white rounded-lg text-[13px] font-semibold inline-flex items-center gap-2"
             >
               <Plus size={16} strokeWidth={2.5} />
-              New Project
+              {t.projects.newProject}
             </button>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {enriched.map((p) => (
-              <ProjectCard key={p.id} project={p} onDeleted={load} />
+              <ProjectCard key={p.id} project={p} onDeleted={load} t={t} />
             ))}
           </div>
         )}
@@ -340,13 +337,14 @@ export default function ProjectsPage() {
 function ProjectCard({
   project,
   onDeleted,
+  t,
 }: {
   project: EnrichedProject;
   onDeleted: () => void;
+  t: Dictionary;
 }) {
   const [showConfirm, setShowConfirm] = useState(false);
   const [deleting, setDeleting] = useState(false);
-  const Icon = project.icon;
 
   async function del() {
     setDeleting(true);
@@ -365,37 +363,28 @@ function ProjectCard({
       <div className="flex items-start justify-between gap-3 mb-5">
         <div className="flex items-start gap-4 min-w-0">
           <div className="w-12 h-12 rounded-xl bg-[#e0e7ff] flex items-center justify-center text-[#2563eb] shrink-0">
-            <Icon size={22} />
+            <TerminalSquare size={22} />
           </div>
           <div className="min-w-0">
             <h3 className="text-[18px] font-bold text-slate-900 break-words leading-tight">
               {project.name}
             </h3>
-            <p className="text-[13px] text-slate-500 mt-1.5">{project.environment}</p>
+            {project.isShared && project.sharedBy && (
+              <p className="text-[12px] text-slate-500 mt-1.5">Shared by {project.sharedBy}</p>
+            )}
           </div>
         </div>
         <span
-          className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-[11px] font-semibold ${STATUS_STYLES[project.statusLabel]}`}
+          className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-[11px] font-semibold ${STATUS_STYLES[project.statusKey]}`}
         >
-          <span className={`w-1.5 h-1.5 rounded-full ${STATUS_DOT[project.statusLabel]}`} />
-          {project.statusLabel}
+          <span className={`w-1.5 h-1.5 rounded-full ${STATUS_DOT[project.statusKey]}`} />
+          {t.projects.statuses[project.statusKey]}
         </span>
       </div>
 
-      <p className="text-[13.5px] text-slate-600 leading-relaxed mb-5 line-clamp-3">
+      <p className="text-[13.5px] text-slate-600 leading-relaxed mb-6 line-clamp-3">
         {project.description}
       </p>
-
-      <div className="flex flex-wrap gap-2 mb-6">
-        {project.stack.map((tag) => (
-          <span
-            key={tag}
-            className="px-3 py-1 rounded-md bg-[#eef2ff] text-[#4338ca] text-[12px] font-medium"
-          >
-            {tag}
-          </span>
-        ))}
-      </div>
 
       <div className="mt-auto pt-5 border-t border-slate-100 flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5 text-[12px] text-slate-500 min-w-0">
@@ -407,30 +396,45 @@ function ProjectCard({
             <button
               onClick={() => setShowConfirm(true)}
               disabled={deleting}
-              title="Delete project"
-              className="w-9 h-9 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition-all flex items-center justify-center"
+              title={t.projects.deleteProject}
+              className="h-9 px-3 rounded-lg border border-slate-200 text-slate-600 hover:text-red-600 hover:border-red-200 hover:bg-red-50 transition-all flex items-center gap-1.5 text-[13px] font-medium"
             >
-              <Trash2 size={15} />
+              <Trash2 size={14} />
+              <span>{t.projects.deleteConfirmLabel}</span>
             </button>
           )}
-          <a
-            href={`/api/vscode/open?projectId=${project.id}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Open in new VSCode window"
+          <button
+            type="button"
+            title={t.projects.openInVSCode}
+            onClick={async () => {
+              try {
+                const res = await fetch(`/api/vscode/open?projectId=${project.id}`, {
+                  method: "POST",
+                });
+                if (!res.ok) {
+                  const data = await res.json().catch(() => ({}));
+                  alert(data.error || t.projects.failedToStart);
+                  return;
+                }
+                const { url } = await res.json();
+                if (url) window.open(url, "_blank", "noopener,noreferrer");
+              } catch {
+                alert(t.projects.failedToStart);
+              }
+            }}
             className="h-9 px-4 bg-[#2563eb] hover:bg-[#1d4ed8] text-white rounded-lg text-[13px] font-semibold transition-all flex items-center gap-2 shadow-sm"
           >
             <ExternalLink size={14} />
-            Open in VSCode
-          </a>
+            {t.projects.openInVSCode}
+          </button>
         </div>
       </div>
 
       <ConfirmDialog
         open={showConfirm}
-        title="Delete Project"
-        message={`Permanently delete ${project.name}? This cannot be undone.`}
-        confirmLabel="Delete"
+        title={t.projects.deleteConfirmTitle}
+        message={t.projects.deleteConfirmMessage.replace("{name}", project.name)}
+        confirmLabel={t.projects.deleteConfirmLabel}
         variant="danger"
         onConfirm={del}
         onCancel={() => setShowConfirm(false)}
