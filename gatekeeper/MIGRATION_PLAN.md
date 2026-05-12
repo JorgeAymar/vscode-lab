@@ -1,5 +1,9 @@
 # Plan de migración: aislamiento real por usuario con Coder OSS
 
+> **STATUS: ✅ COMPLETE** as of 2026-05-12. All 5 phases landed on branch
+> `feat/coder-isolation`. See operational guide in [RUNBOOK.md](./RUNBOOK.md).
+
+
 **Objetivo**: reemplazar el manejo manual de procesos `code-server` por un backend que aísle cada workspace en un container Docker, **sin tener que mantener Dockers a mano**.
 **Estrategia elegida**: mantener tu UI `gatekeeper` (Next.js + Soft Professional + i18n + Todo + marca) y delegar **solo** el lifecycle de workspaces a [Coder OSS](https://github.com/coder/coder).
 **Resultado esperado**: el botón "Open in VSCode" sigue funcionando igual de cara al usuario, pero por debajo cada editor corre en un container aislado con quotas de CPU/RAM y sin acceso al filesystem del host.
@@ -31,7 +35,7 @@
 
 ---
 
-## FASE 0 — Preparación (30 min)
+## FASE 0 — Preparación (30 min) ✅ DONE — commit 4654b40f
 
 ### Tareas
 
@@ -50,7 +54,7 @@
 
 ---
 
-## FASE 1 — Levantar Coder OSS local (1-2 h)
+## FASE 1 — Levantar Coder OSS local (1-2 h) ✅ DONE — commit 155f64c0
 
 ### Tareas
 
@@ -100,7 +104,7 @@ Si el template oficial no soporta el modo "workspace bind-mount desde el host" q
 
 ---
 
-## FASE 2 — Cliente TypeScript de Coder en el gatekeeper (1-2 h)
+## FASE 2 — Cliente TypeScript de Coder en el gatekeeper (1-2 h) ✅ DONE — commit 5e77a949
 
 ### Tareas
 
@@ -120,7 +124,7 @@ Si el template oficial no soporta el modo "workspace bind-mount desde el host" q
 
 ---
 
-## FASE 3 — Wrapper en vscode-manager (2-3 h)
+## FASE 3 — Wrapper en vscode-manager (2-3 h) ✅ DONE — commit ed70f25b
 
 ### Tareas
 
@@ -146,7 +150,7 @@ Si el template oficial no soporta el modo "workspace bind-mount desde el host" q
 
 ---
 
-## FASE 4 — Validación de aislamiento + tests e2e (1-2 h)
+## FASE 4 — Validación de aislamiento + tests e2e (1-2 h) ✅ DONE — commit d331b828
 
 ### Tareas
 
@@ -165,7 +169,7 @@ Si el template oficial no soporta el modo "workspace bind-mount desde el host" q
 
 ---
 
-## FASE 5 — Switch + cleanup (1 h)
+## FASE 5 — Switch + cleanup (1 h) ✅ DONE — this commit
 
 ### Tareas
 
