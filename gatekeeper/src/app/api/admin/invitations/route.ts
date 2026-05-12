@@ -1,10 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
-import { PrismaClient } from "@prisma/client";
+import { prisma } from "@/lib/prisma";
+import { validateEmail } from "@/lib/validation";
 import crypto from "crypto";
-
-const prisma = new PrismaClient();
 
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
@@ -16,8 +15,14 @@ export async function POST(req: NextRequest) {
 
   const { email, role } = await req.json();
 
-  if (!email) {
-    return NextResponse.json({ error: "Email is required" }, { status: 400 });
+  const emailError = validateEmail(email);
+  if (emailError) {
+    return NextResponse.json({ error: emailError }, { status: 400 });
+  }
+
+  const validRoles = ["user", "admin"];
+  if (role && !validRoles.includes(role)) {
+    return NextResponse.json({ error: "Role must be 'user' or 'admin'" }, { status: 400 });
   }
 
   const token = crypto.randomBytes(32).toString("hex");
@@ -30,7 +35,7 @@ export async function POST(req: NextRequest) {
         email,
         token,
         role: role || "user",
-        invitedById: (session.user as any).id,
+        invitedById: session.user.id,
         expiresAt,
       }
     });

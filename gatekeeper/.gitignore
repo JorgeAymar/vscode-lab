@@ -39,3 +39,24 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local test / audit artifacts
+playwright-report/
+test-results/
+graphify-out/
+debug_session.log
+*_audit.png
+login_*.png
+logged-in.png
+admin_dashboard_audit.png
+public/DESIGN_AUDIT.md
+public/STITCH_REDESIGN.md
+public/design-audit/
+public/design-skills/
+public/design-systems/
+
+# tooling caches
+.agents/
+.watchmanconfig
+skills-lock.json
+mcp.json

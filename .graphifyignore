@@ -1,0 +1,14 @@
+node_modules/
+.next/
+playwright-report/
+test-results/
+.graphify/
+.graphify-out/
+graphify-out/
+.vscode/
+.eslint-plugin-local/
+__pycache__/
+*.tsbuildinfo
+package-lock.json
+*.asar
+*.log

@@ -1,0 +1,14 @@
+{
+  "name": "vscode-lab",
+  "version": "1.0.0",
+  "description": "Multi-user VS Code infrastructure with Agency OS aesthetics.",
+  "scripts": {
+    "db:up": "docker-compose up db -d",
+    "db:stop": "docker-compose stop db",
+    "gatekeeper:dev": "cd gatekeeper && npm run dev",
+    "setup": "cd gatekeeper && npx prisma db push && npx prisma db seed",
+    "dev": "docker-compose up db -d && (cd gatekeeper && npx prisma db push && npm run dev)"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

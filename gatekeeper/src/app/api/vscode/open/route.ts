@@ -1,10 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
-import { PrismaClient } from "@prisma/client";
+import { prisma } from "@/lib/prisma";
 import { vscodeManager } from "@/lib/vscode-manager";
-
-const prisma = new PrismaClient();
 
 export async function GET(req: NextRequest) {
   const session = await getServerSession(authOptions);
@@ -21,7 +19,7 @@ export async function GET(req: NextRequest) {
     where: { id: projectId },
   });
 
-  if (!project || project.userId !== (session.user as any).id) {
+  if (!project || project.userId !== session.user.id) {
     return NextResponse.json({ error: "Project not found" }, { status: 404 });
   }
 
@@ -41,6 +39,16 @@ export async function GET(req: NextRequest) {
       create: {
         projectId: project.id,
         port: port,
+      }
+    });
+
+    // Record usage log
+    await prisma.usageLog.create({
+      data: {
+        userId: session.user.id,
+        projectId: project.id,
+        action: "OPEN_PROJECT",
+        details: `Started VSCode instance for project ${project.name} at port ${port}`
       }
     });
 

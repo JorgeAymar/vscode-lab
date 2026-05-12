@@ -1,0 +1,5442 @@
+{
+  "directed": false,
+  "multigraph": false,
+  "graph": {},
+  "nodes": [
+    {
+      "label": "audit.spec.ts",
+      "file_type": "code",
+      "source_file": "audit.spec.ts",
+      "source_location": "L1",
+      "id": "audit_spec_ts",
+      "community": 33,
+      "norm_label": "audit.spec.ts"
+    },
+    {
+      "label": "jest.setup.js",
+      "file_type": "code",
+      "source_file": "jest.setup.js",
+      "source_location": "L1",
+      "id": "jest_setup_js",
+      "community": 34,
+      "norm_label": "jest.setup.js"
+    },
+    {
+      "label": "postcss.config.mjs",
+      "file_type": "code",
+      "source_file": "postcss.config.mjs",
+      "source_location": "L1",
+      "id": "postcss_config_mjs",
+      "community": 24,
+      "norm_label": "postcss.config.mjs"
+    },
+    {
+      "label": "config",
+      "file_type": "code",
+      "source_file": "postcss.config.mjs",
+      "source_location": "L1",
+      "id": "gatekeeper_postcss_config_config",
+      "community": 24,
+      "norm_label": "config"
+    },
+    {
+      "label": "jest.config.js",
+      "file_type": "code",
+      "source_file": "jest.config.js",
+      "source_location": "L1",
+      "id": "jest_config_js",
+      "community": 15,
+      "norm_label": "jest.config.js"
+    },
+    {
+      "label": "nextJest",
+      "file_type": "code",
+      "source_file": "jest.config.js",
+      "source_location": "L1",
+      "id": "gatekeeper_jest_config_nextjest",
+      "community": 15,
+      "norm_label": "nextjest"
+    },
+    {
+      "label": "createJestConfig",
+      "file_type": "code",
+      "source_file": "jest.config.js",
+      "source_location": "L3",
+      "id": "gatekeeper_jest_config_createjestconfig",
+      "community": 15,
+      "norm_label": "createjestconfig"
+    },
+    {
+      "label": "customJestConfig",
+      "file_type": "code",
+      "source_file": "jest.config.js",
+      "source_location": "L7",
+      "id": "gatekeeper_jest_config_customjestconfig",
+      "community": 15,
+      "norm_label": "customjestconfig"
+    },
+    {
+      "label": "next-env.d.ts",
+      "file_type": "code",
+      "source_file": "next-env.d.ts",
+      "source_location": "L1",
+      "id": "next_env_d_ts",
+      "community": 35,
+      "norm_label": "next-env.d.ts"
+    },
+    {
+      "label": "master_audit.spec.ts",
+      "file_type": "code",
+      "source_file": "master_audit.spec.ts",
+      "source_location": "L1",
+      "id": "master_audit_spec_ts",
+      "community": 25,
+      "norm_label": "master_audit.spec.ts"
+    },
+    {
+      "label": "auditElements()",
+      "file_type": "code",
+      "source_file": "master_audit.spec.ts",
+      "source_location": "L41",
+      "id": "gatekeeper_master_audit_spec_auditelements",
+      "community": 25,
+      "norm_label": "auditelements()"
+    },
+    {
+      "label": "playwright.config.ts",
+      "file_type": "code",
+      "source_file": "playwright.config.ts",
+      "source_location": "L1",
+      "id": "playwright_config_ts",
+      "community": 36,
+      "norm_label": "playwright.config.ts"
+    },
+    {
+      "label": "server.ts",
+      "file_type": "code",
+      "source_file": "server.ts",
+      "source_location": "L1",
+      "id": "server_ts",
+      "community": 1,
+      "norm_label": "server.ts"
+    },
+    {
+      "label": "{ createServer }",
+      "file_type": "code",
+      "source_file": "server.ts",
+      "source_location": "L1",
+      "id": "gatekeeper_server_createserver",
+      "community": 1,
+      "norm_label": "{ createserver }"
+    },
+    {
+      "label": "{ parse }",
+      "file_type": "code",
+      "source_file": "server.ts",
+      "source_location": "L2",
+      "id": "gatekeeper_server_parse",
+      "community": 1,
+      "norm_label": "{ parse }"
+    },
+    {
+      "label": "next",
+      "file_type": "code",
+      "source_file": "server.ts",
+      "source_location": "L3",
+      "id": "gatekeeper_server_next",
+      "community": 1,
+      "norm_label": "next"
+    },
+    {
+      "label": "httpProxy",
+      "file_type": "code",
+      "source_file": "server.ts",
+      "source_location": "L4",
+      "id": "gatekeeper_server_httpproxy",
+      "community": 1,
+      "norm_label": "httpproxy"
+    },
+    {
+      "label": "{ getToken }",
+      "file_type": "code",
+      "source_file": "server.ts",
+      "source_location": "L5",
+      "id": "gatekeeper_server_gettoken",
+      "community": 1,
+      "norm_label": "{ gettoken }"
+    },
+    {
+      "label": "{ PrismaClient }",
+      "file_type": "code",
+      "source_file": "server.ts",
+      "source_location": "L6",
+      "id": "gatekeeper_server_prismaclient",
+      "community": 1,
+      "norm_label": "{ prismaclient }"
+    },
+    {
+      "label": "{ vscodeManager }",
+      "file_type": "code",
+      "source_file": "server.ts",
+      "source_location": "L7",
+      "id": "gatekeeper_server_vscodemanager",
+      "community": 1,
+      "norm_label": "{ vscodemanager }"
+    },
+    {
+      "label": "app",
+      "file_type": "code",
+      "source_file": "server.ts",
+      "source_location": "L10",
+      "id": "gatekeeper_server_app",
+      "community": 1,
+      "norm_label": "app"
+    },
+    {
+      "label": "handle",
+      "file_type": "code",
+      "source_file": "server.ts",
+      "source_location": "L11",
+      "id": "gatekeeper_server_handle",
+      "community": 1,
+      "norm_label": "handle"
+    },
+    {
+      "label": "proxy",
+      "file_type": "code",
+      "source_file": "server.ts",
+      "source_location": "L12",
+      "id": "gatekeeper_server_proxy",
+      "community": 1,
+      "norm_label": "proxy"
+    },
+    {
+      "label": "prisma",
+      "file_type": "code",
+      "source_file": "server.ts",
+      "source_location": "L13",
+      "id": "gatekeeper_server_prisma",
+      "community": 1,
+      "norm_label": "prisma"
+    },
+    {
+      "label": "server",
+      "file_type": "code",
+      "source_file": "server.ts",
+      "source_location": "L18",
+      "id": "gatekeeper_server_server",
+      "community": 1,
+      "norm_label": "server"
+    },
+    {
+      "label": "parsedUrl",
+      "file_type": "code",
+      "source_file": "server.ts",
+      "source_location": "L72",
+      "id": "gatekeeper_server_parsedurl",
+      "community": 1,
+      "norm_label": "parsedurl"
+    },
+    {
+      "label": "instanceMatch",
+      "file_type": "code",
+      "source_file": "server.ts",
+      "source_location": "L74",
+      "id": "gatekeeper_server_instancematch",
+      "community": 1,
+      "norm_label": "instancematch"
+    },
+    {
+      "label": "targetPort",
+      "file_type": "code",
+      "source_file": "server.ts",
+      "source_location": "L95",
+      "id": "gatekeeper_server_targetport",
+      "community": 1,
+      "norm_label": "targetport"
+    },
+    {
+      "label": "eslint.config.mjs",
+      "file_type": "code",
+      "source_file": "eslint.config.mjs",
+      "source_location": "L1",
+      "id": "eslint_config_mjs",
+      "community": 26,
+      "norm_label": "eslint.config.mjs"
+    },
+    {
+      "label": "eslintConfig",
+      "file_type": "code",
+      "source_file": "eslint.config.mjs",
+      "source_location": "L5",
+      "id": "gatekeeper_eslint_config_eslintconfig",
+      "community": 26,
+      "norm_label": "eslintconfig"
+    },
+    {
+      "label": "next.config.ts",
+      "file_type": "code",
+      "source_file": "next.config.ts",
+      "source_location": "L1",
+      "id": "next_config_ts",
+      "community": 27,
+      "norm_label": "next.config.ts"
+    },
+    {
+      "label": "nextConfig",
+      "file_type": "code",
+      "source_file": "next.config.ts",
+      "source_location": "L3",
+      "id": "gatekeeper_next_config_nextconfig",
+      "community": 27,
+      "norm_label": "nextconfig"
+    },
+    {
+      "label": "seed.ts",
+      "file_type": "code",
+      "source_file": "prisma/seed.ts",
+      "source_location": "L1",
+      "id": "prisma_seed_ts",
+      "community": 10,
+      "norm_label": "seed.ts"
+    },
+    {
+      "label": "{ PrismaClient }",
+      "file_type": "code",
+      "source_file": "prisma/seed.ts",
+      "source_location": "L1",
+      "id": "prisma_seed_prismaclient",
+      "community": 10,
+      "norm_label": "{ prismaclient }"
+    },
+    {
+      "label": "bcrypt",
+      "file_type": "code",
+      "source_file": "prisma/seed.ts",
+      "source_location": "L2",
+      "id": "prisma_seed_bcrypt",
+      "community": 10,
+      "norm_label": "bcrypt"
+    },
+    {
+      "label": "prisma",
+      "file_type": "code",
+      "source_file": "prisma/seed.ts",
+      "source_location": "L4",
+      "id": "prisma_seed_prisma",
+      "community": 10,
+      "norm_label": "prisma"
+    },
+    {
+      "label": "main()",
+      "file_type": "code",
+      "source_file": "prisma/seed.ts",
+      "source_location": "L6",
+      "id": "prisma_seed_main",
+      "community": 10,
+      "norm_label": "main()"
+    },
+    {
+      "label": "industrial.spec.ts",
+      "file_type": "code",
+      "source_file": "tests/industrial.spec.ts",
+      "source_location": "L1",
+      "id": "tests_industrial_spec_ts",
+      "community": 8,
+      "norm_label": "industrial.spec.ts"
+    },
+    {
+      "label": "USERS",
+      "file_type": "code",
+      "source_file": "tests/industrial.spec.ts",
+      "source_location": "L4",
+      "id": "tests_industrial_spec_users",
+      "community": 8,
+      "norm_label": "users"
+    },
+    {
+      "label": "developerMetric",
+      "file_type": "code",
+      "source_file": "tests/industrial.spec.ts",
+      "source_location": "L36",
+      "id": "tests_industrial_spec_developermetric",
+      "community": 8,
+      "norm_label": "developermetric"
+    },
+    {
+      "label": "projectMetric",
+      "file_type": "code",
+      "source_file": "tests/industrial.spec.ts",
+      "source_location": "L37",
+      "id": "tests_industrial_spec_projectmetric",
+      "community": 8,
+      "norm_label": "projectmetric"
+    },
+    {
+      "label": "createBtn",
+      "file_type": "code",
+      "source_file": "tests/industrial.spec.ts",
+      "source_location": "L52",
+      "id": "tests_industrial_spec_createbtn",
+      "community": 8,
+      "norm_label": "createbtn"
+    },
+    {
+      "label": "nameInput",
+      "file_type": "code",
+      "source_file": "tests/industrial.spec.ts",
+      "source_location": "L55",
+      "id": "tests_industrial_spec_nameinput",
+      "community": 8,
+      "norm_label": "nameinput"
+    },
+    {
+      "label": "overlay",
+      "file_type": "code",
+      "source_file": "tests/industrial.spec.ts",
+      "source_location": "L78",
+      "id": "tests_industrial_spec_overlay",
+      "community": 8,
+      "norm_label": "overlay"
+    },
+    {
+      "label": "aiInput",
+      "file_type": "code",
+      "source_file": "tests/industrial.spec.ts",
+      "source_location": "L82",
+      "id": "tests_industrial_spec_aiinput",
+      "community": 8,
+      "norm_label": "aiinput"
+    },
+    {
+      "label": "floatBtn",
+      "file_type": "code",
+      "source_file": "tests/industrial.spec.ts",
+      "source_location": "L89",
+      "id": "tests_industrial_spec_floatbtn",
+      "community": 8,
+      "norm_label": "floatbtn"
+    },
+    {
+      "label": "forensic_screenshot.ts",
+      "file_type": "code",
+      "source_file": "tests/forensic_screenshot.ts",
+      "source_location": "L1",
+      "id": "tests_forensic_screenshot_ts",
+      "community": 37,
+      "norm_label": "forensic_screenshot.ts"
+    },
+    {
+      "label": "qa-full-audit.spec.ts",
+      "file_type": "code",
+      "source_file": "tests/qa-full-audit.spec.ts",
+      "source_location": "L1",
+      "id": "tests_qa_full_audit_spec_ts",
+      "community": 6,
+      "norm_label": "qa-full-audit.spec.ts"
+    },
+    {
+      "label": "ADMIN",
+      "file_type": "code",
+      "source_file": "tests/qa-full-audit.spec.ts",
+      "source_location": "L8",
+      "id": "tests_qa_full_audit_spec_admin",
+      "community": 6,
+      "norm_label": "admin"
+    },
+    {
+      "label": "QA_USER",
+      "file_type": "code",
+      "source_file": "tests/qa-full-audit.spec.ts",
+      "source_location": "L9",
+      "id": "tests_qa_full_audit_spec_qa_user",
+      "community": 6,
+      "norm_label": "qa_user"
+    },
+    {
+      "label": "loginAs()",
+      "file_type": "code",
+      "source_file": "tests/qa-full-audit.spec.ts",
+      "source_location": "L15",
+      "id": "tests_qa_full_audit_spec_loginas",
+      "community": 6,
+      "norm_label": "loginas()"
+    },
+    {
+      "label": "shot()",
+      "file_type": "code",
+      "source_file": "tests/qa-full-audit.spec.ts",
+      "source_location": "L23",
+      "id": "tests_qa_full_audit_spec_shot",
+      "community": 6,
+      "norm_label": "shot()"
+    },
+    {
+      "label": "el",
+      "file_type": "code",
+      "source_file": "tests/qa-full-audit.spec.ts",
+      "source_location": "L70",
+      "id": "tests_qa_full_audit_spec_el",
+      "community": 6,
+      "norm_label": "el"
+    },
+    {
+      "label": "statCards",
+      "file_type": "code",
+      "source_file": "tests/qa-full-audit.spec.ts",
+      "source_location": "L78",
+      "id": "tests_qa_full_audit_spec_statcards",
+      "community": 6,
+      "norm_label": "statcards"
+    },
+    {
+      "label": "todoHeading",
+      "file_type": "code",
+      "source_file": "tests/qa-full-audit.spec.ts",
+      "source_location": "L84",
+      "id": "tests_qa_full_audit_spec_todoheading",
+      "community": 6,
+      "norm_label": "todoheading"
+    },
+    {
+      "label": "input",
+      "file_type": "code",
+      "source_file": "tests/qa-full-audit.spec.ts",
+      "source_location": "L122",
+      "id": "tests_qa_full_audit_spec_input",
+      "community": 6,
+      "norm_label": "input"
+    },
+    {
+      "label": "checkbox",
+      "file_type": "code",
+      "source_file": "tests/qa-full-audit.spec.ts",
+      "source_location": "L143",
+      "id": "tests_qa_full_audit_spec_checkbox",
+      "community": 6,
+      "norm_label": "checkbox"
+    },
+    {
+      "label": "prioritySelect",
+      "file_type": "code",
+      "source_file": "tests/qa-full-audit.spec.ts",
+      "source_location": "L162",
+      "id": "tests_qa_full_audit_spec_priorityselect",
+      "community": 6,
+      "norm_label": "priorityselect"
+    },
+    {
+      "label": "quickOps",
+      "file_type": "code",
+      "source_file": "tests/qa-full-audit.spec.ts",
+      "source_location": "L184",
+      "id": "tests_qa_full_audit_spec_quickops",
+      "community": 6,
+      "norm_label": "quickops"
+    },
+    {
+      "label": "devStat",
+      "file_type": "code",
+      "source_file": "tests/qa-full-audit.spec.ts",
+      "source_location": "L191",
+      "id": "tests_qa_full_audit_spec_devstat",
+      "community": 6,
+      "norm_label": "devstat"
+    },
+    {
+      "label": "routes",
+      "file_type": "code",
+      "source_file": "tests/qa-full-audit.spec.ts",
+      "source_location": "L211",
+      "id": "tests_qa_full_audit_spec_routes",
+      "community": 6,
+      "norm_label": "routes"
+    },
+    {
+      "label": "protectedRoutes",
+      "file_type": "code",
+      "source_file": "tests/qa-full-audit.spec.ts",
+      "source_location": "L223",
+      "id": "tests_qa_full_audit_spec_protectedroutes",
+      "community": 6,
+      "norm_label": "protectedroutes"
+    },
+    {
+      "label": "aiBtn",
+      "file_type": "code",
+      "source_file": "tests/qa-full-audit.spec.ts",
+      "source_location": "L238",
+      "id": "tests_qa_full_audit_spec_aibtn",
+      "community": 6,
+      "norm_label": "aibtn"
+    },
+    {
+      "label": "logoutBtn",
+      "file_type": "code",
+      "source_file": "tests/qa-full-audit.spec.ts",
+      "source_location": "L258",
+      "id": "tests_qa_full_audit_spec_logoutbtn",
+      "community": 6,
+      "norm_label": "logoutbtn"
+    },
+    {
+      "label": "snap.spec.ts",
+      "file_type": "code",
+      "source_file": "tests/snap.spec.ts",
+      "source_location": "L1",
+      "id": "tests_snap_spec_ts",
+      "community": 19,
+      "norm_label": "snap.spec.ts"
+    },
+    {
+      "label": "ADMIN",
+      "file_type": "code",
+      "source_file": "tests/snap.spec.ts",
+      "source_location": "L6",
+      "id": "tests_snap_spec_admin",
+      "community": 19,
+      "norm_label": "admin"
+    },
+    {
+      "label": "login()",
+      "file_type": "code",
+      "source_file": "tests/snap.spec.ts",
+      "source_location": "L10",
+      "id": "tests_snap_spec_login",
+      "community": 19,
+      "norm_label": "login()"
+    },
+    {
+      "label": "exploration.spec.ts",
+      "file_type": "code",
+      "source_file": "tests/exploration.spec.ts",
+      "source_location": "L1",
+      "id": "tests_exploration_spec_ts",
+      "community": 11,
+      "norm_label": "exploration.spec.ts"
+    },
+    {
+      "label": "skipLink",
+      "file_type": "code",
+      "source_file": "tests/exploration.spec.ts",
+      "source_location": "L19",
+      "id": "tests_exploration_spec_skiplink",
+      "community": 11,
+      "norm_label": "skiplink"
+    },
+    {
+      "label": "themeSwitcher",
+      "file_type": "code",
+      "source_file": "tests/exploration.spec.ts",
+      "source_location": "L25",
+      "id": "tests_exploration_spec_themeswitcher",
+      "community": 11,
+      "norm_label": "themeswitcher"
+    },
+    {
+      "label": "quickActions",
+      "file_type": "code",
+      "source_file": "tests/exploration.spec.ts",
+      "source_location": "L41",
+      "id": "tests_exploration_spec_quickactions",
+      "community": 11,
+      "norm_label": "quickactions"
+    },
+    {
+      "label": "roleSelect",
+      "file_type": "code",
+      "source_file": "tests/exploration.spec.ts",
+      "source_location": "L62",
+      "id": "tests_exploration_spec_roleselect",
+      "community": 11,
+      "norm_label": "roleselect"
+    },
+    {
+      "label": "ThemeContext.tsx",
+      "file_type": "code",
+      "source_file": "src/context/ThemeContext.tsx",
+      "source_location": "L1",
+      "id": "src_context_themecontext_tsx",
+      "community": 3,
+      "norm_label": "themecontext.tsx"
+    },
+    {
+      "label": "Theme",
+      "file_type": "code",
+      "source_file": "src/context/ThemeContext.tsx",
+      "source_location": "L5",
+      "id": "context_themecontext_theme",
+      "community": 3,
+      "norm_label": "theme"
+    },
+    {
+      "label": "ThemeContextType",
+      "file_type": "code",
+      "source_file": "src/context/ThemeContext.tsx",
+      "source_location": "L7",
+      "id": "context_themecontext_themecontexttype",
+      "community": 3,
+      "norm_label": "themecontexttype"
+    },
+    {
+      "label": "ThemeContext",
+      "file_type": "code",
+      "source_file": "src/context/ThemeContext.tsx",
+      "source_location": "L12",
+      "id": "context_themecontext_themecontext",
+      "community": 3,
+      "norm_label": "themecontext"
+    },
+    {
+      "label": "ThemeProvider()",
+      "file_type": "code",
+      "source_file": "src/context/ThemeContext.tsx",
+      "source_location": "L14",
+      "id": "context_themecontext_themeprovider",
+      "community": 3,
+      "norm_label": "themeprovider()"
+    },
+    {
+      "label": "useTheme()",
+      "file_type": "code",
+      "source_file": "src/context/ThemeContext.tsx",
+      "source_location": "L36",
+      "id": "context_themecontext_usetheme",
+      "community": 3,
+      "norm_label": "usetheme()"
+    },
+    {
+      "label": "layout.tsx",
+      "file_type": "code",
+      "source_file": "src/app/layout.tsx",
+      "source_location": "L1",
+      "id": "src_app_layout_tsx",
+      "community": 3,
+      "norm_label": "layout.tsx"
+    },
+    {
+      "label": "inter",
+      "file_type": "code",
+      "source_file": "src/app/layout.tsx",
+      "source_location": "L6",
+      "id": "app_layout_inter",
+      "community": 3,
+      "norm_label": "inter"
+    },
+    {
+      "label": "metadata",
+      "file_type": "code",
+      "source_file": "src/app/layout.tsx",
+      "source_location": "L8",
+      "id": "app_layout_metadata",
+      "community": 3,
+      "norm_label": "metadata"
+    },
+    {
+      "label": "RootLayout()",
+      "file_type": "code",
+      "source_file": "src/app/layout.tsx",
+      "source_location": "L13",
+      "id": "app_layout_rootlayout",
+      "community": 3,
+      "norm_label": "rootlayout()"
+    },
+    {
+      "label": "page.tsx",
+      "file_type": "code",
+      "source_file": "src/app/page.tsx",
+      "source_location": "L1",
+      "id": "src_app_page_tsx",
+      "community": 28,
+      "norm_label": "page.tsx"
+    },
+    {
+      "label": "LoginPage()",
+      "file_type": "code",
+      "source_file": "src/app/page.tsx",
+      "source_location": "L8",
+      "id": "app_page_loginpage",
+      "community": 28,
+      "norm_label": "loginpage()"
+    },
+    {
+      "label": "page.tsx",
+      "file_type": "code",
+      "source_file": "src/app/ai-lab/page.tsx",
+      "source_location": "L1",
+      "id": "src_app_ai_lab_page_tsx",
+      "community": 12,
+      "norm_label": "page.tsx"
+    },
+    {
+      "label": "Message",
+      "file_type": "code",
+      "source_file": "src/app/ai-lab/page.tsx",
+      "source_location": "L6",
+      "id": "ai_lab_page_message",
+      "community": 12,
+      "norm_label": "message"
+    },
+    {
+      "label": "MODELS",
+      "file_type": "code",
+      "source_file": "src/app/ai-lab/page.tsx",
+      "source_location": "L8",
+      "id": "ai_lab_page_models",
+      "community": 12,
+      "norm_label": "models"
+    },
+    {
+      "label": "SUGGESTIONS",
+      "file_type": "code",
+      "source_file": "src/app/ai-lab/page.tsx",
+      "source_location": "L15",
+      "id": "ai_lab_page_suggestions",
+      "community": 12,
+      "norm_label": "suggestions"
+    },
+    {
+      "label": "AILabPage()",
+      "file_type": "code",
+      "source_file": "src/app/ai-lab/page.tsx",
+      "source_location": "L17",
+      "id": "ai_lab_page_ailabpage",
+      "community": 12,
+      "norm_label": "ailabpage()"
+    },
+    {
+      "label": "page.tsx",
+      "file_type": "code",
+      "source_file": "src/app/activity/page.tsx",
+      "source_location": "L1",
+      "id": "src_app_activity_page_tsx",
+      "community": 0,
+      "norm_label": "page.tsx"
+    },
+    {
+      "label": "prisma",
+      "file_type": "code",
+      "source_file": "src/app/activity/page.tsx",
+      "source_location": "L6",
+      "id": "activity_page_prisma",
+      "community": 0,
+      "norm_label": "prisma"
+    },
+    {
+      "label": "ACTION_ICON",
+      "file_type": "code",
+      "source_file": "src/app/activity/page.tsx",
+      "source_location": "L8",
+      "id": "activity_page_action_icon",
+      "community": 0,
+      "norm_label": "action_icon"
+    },
+    {
+      "label": "ActivityPage()",
+      "file_type": "code",
+      "source_file": "src/app/activity/page.tsx",
+      "source_location": "L17",
+      "id": "activity_page_activitypage",
+      "community": 0,
+      "norm_label": "activitypage()"
+    },
+    {
+      "label": "page.tsx",
+      "file_type": "code",
+      "source_file": "src/app/projects/page.tsx",
+      "source_location": "L1",
+      "id": "src_app_projects_page_tsx",
+      "community": 16,
+      "norm_label": "page.tsx"
+    },
+    {
+      "label": "Project",
+      "file_type": "code",
+      "source_file": "src/app/projects/page.tsx",
+      "source_location": "L6",
+      "id": "projects_page_project",
+      "community": 16,
+      "norm_label": "project"
+    },
+    {
+      "label": "ProjectsPage()",
+      "file_type": "code",
+      "source_file": "src/app/projects/page.tsx",
+      "source_location": "L17",
+      "id": "projects_page_projectspage",
+      "community": 16,
+      "norm_label": "projectspage()"
+    },
+    {
+      "label": "Card()",
+      "file_type": "code",
+      "source_file": "src/app/projects/page.tsx",
+      "source_location": "L170",
+      "id": "projects_page_card",
+      "community": 16,
+      "norm_label": "card()"
+    },
+    {
+      "label": "page.tsx",
+      "file_type": "code",
+      "source_file": "src/app/admin/page.tsx",
+      "source_location": "L1",
+      "id": "src_app_admin_page_tsx",
+      "community": 29,
+      "norm_label": "page.tsx"
+    },
+    {
+      "label": "AdminPage()",
+      "file_type": "code",
+      "source_file": "src/app/admin/page.tsx",
+      "source_location": "L7",
+      "id": "admin_page_adminpage",
+      "community": 29,
+      "norm_label": "adminpage()"
+    },
+    {
+      "label": "AdminProjectsList.tsx",
+      "file_type": "code",
+      "source_file": "src/app/admin/projects/AdminProjectsList.tsx",
+      "source_location": "L1",
+      "id": "src_app_admin_projects_adminprojectslist_tsx",
+      "community": 0,
+      "norm_label": "adminprojectslist.tsx"
+    },
+    {
+      "label": "AdminProjectsList()",
+      "file_type": "code",
+      "source_file": "src/app/admin/projects/AdminProjectsList.tsx",
+      "source_location": "L5",
+      "id": "projects_adminprojectslist_adminprojectslist",
+      "community": 0,
+      "norm_label": "adminprojectslist()"
+    },
+    {
+      "label": "page.tsx",
+      "file_type": "code",
+      "source_file": "src/app/admin/projects/page.tsx",
+      "source_location": "L1",
+      "id": "src_app_admin_projects_page_tsx",
+      "community": 0,
+      "norm_label": "page.tsx"
+    },
+    {
+      "label": "prisma",
+      "file_type": "code",
+      "source_file": "src/app/admin/projects/page.tsx",
+      "source_location": "L7",
+      "id": "projects_page_prisma",
+      "community": 0,
+      "norm_label": "prisma"
+    },
+    {
+      "label": "AdminProjectsPage()",
+      "file_type": "code",
+      "source_file": "src/app/admin/projects/page.tsx",
+      "source_location": "L9",
+      "id": "projects_page_adminprojectspage",
+      "community": 0,
+      "norm_label": "adminprojectspage()"
+    },
+    {
+      "label": "page.tsx",
+      "file_type": "code",
+      "source_file": "src/app/admin/dashboard/page.tsx",
+      "source_location": "L1",
+      "id": "src_app_admin_dashboard_page_tsx",
+      "community": 0,
+      "norm_label": "page.tsx"
+    },
+    {
+      "label": "prisma",
+      "file_type": "code",
+      "source_file": "src/app/dashboard/page.tsx",
+      "source_location": "L8",
+      "id": "dashboard_page_prisma",
+      "community": 0,
+      "norm_label": "prisma"
+    },
+    {
+      "label": "AdminDashboardPage()",
+      "file_type": "code",
+      "source_file": "src/app/admin/dashboard/page.tsx",
+      "source_location": "L10",
+      "id": "dashboard_page_admindashboardpage",
+      "community": 0,
+      "norm_label": "admindashboardpage()"
+    },
+    {
+      "label": "page.tsx",
+      "file_type": "code",
+      "source_file": "src/app/dashboard/page.tsx",
+      "source_location": "L1",
+      "id": "src_app_dashboard_page_tsx",
+      "community": 0,
+      "norm_label": "page.tsx"
+    },
+    {
+      "label": "DashboardPage()",
+      "file_type": "code",
+      "source_file": "src/app/dashboard/page.tsx",
+      "source_location": "L10",
+      "id": "dashboard_page_dashboardpage",
+      "community": 0,
+      "norm_label": "dashboardpage()"
+    },
+    {
+      "label": "ProjectCard()",
+      "file_type": "code",
+      "source_file": "src/app/dashboard/page.tsx",
+      "source_location": "L225",
+      "id": "dashboard_page_projectcard",
+      "community": 0,
+      "norm_label": "projectcard()"
+    },
+    {
+      "label": "page.tsx",
+      "file_type": "code",
+      "source_file": "src/app/register/page.tsx",
+      "source_location": "L1",
+      "id": "src_app_register_page_tsx",
+      "community": 20,
+      "norm_label": "page.tsx"
+    },
+    {
+      "label": "RegisterForm()",
+      "file_type": "code",
+      "source_file": "src/app/register/page.tsx",
+      "source_location": "L7",
+      "id": "register_page_registerform",
+      "community": 20,
+      "norm_label": "registerform()"
+    },
+    {
+      "label": "RegisterPage()",
+      "file_type": "code",
+      "source_file": "src/app/register/page.tsx",
+      "source_location": "L141",
+      "id": "register_page_registerpage",
+      "community": 20,
+      "norm_label": "registerpage()"
+    },
+    {
+      "label": "page.tsx",
+      "file_type": "code",
+      "source_file": "src/app/forgot-password/page.tsx",
+      "source_location": "L1",
+      "id": "src_app_forgot_password_page_tsx",
+      "community": 30,
+      "norm_label": "page.tsx"
+    },
+    {
+      "label": "ForgotPasswordPage()",
+      "file_type": "code",
+      "source_file": "src/app/forgot-password/page.tsx",
+      "source_location": "L6",
+      "id": "forgot_password_page_forgotpasswordpage",
+      "community": 30,
+      "norm_label": "forgotpasswordpage()"
+    },
+    {
+      "label": "page.tsx",
+      "file_type": "code",
+      "source_file": "src/app/users/page.tsx",
+      "source_location": "L1",
+      "id": "src_app_users_page_tsx",
+      "community": 0,
+      "norm_label": "page.tsx"
+    },
+    {
+      "label": "prisma",
+      "file_type": "code",
+      "source_file": "src/app/users/page.tsx",
+      "source_location": "L7",
+      "id": "users_page_prisma",
+      "community": 0,
+      "norm_label": "prisma"
+    },
+    {
+      "label": "UsersPage()",
+      "file_type": "code",
+      "source_file": "src/app/users/page.tsx",
+      "source_location": "L9",
+      "id": "users_page_userspage",
+      "community": 0,
+      "norm_label": "userspage()"
+    },
+    {
+      "label": "UsersClient.tsx",
+      "file_type": "code",
+      "source_file": "src/app/users/UsersClient.tsx",
+      "source_location": "L1",
+      "id": "src_app_users_usersclient_tsx",
+      "community": 17,
+      "norm_label": "usersclient.tsx"
+    },
+    {
+      "label": "User",
+      "file_type": "code",
+      "source_file": "src/app/users/UsersClient.tsx",
+      "source_location": "L5",
+      "id": "users_usersclient_user",
+      "community": 17,
+      "norm_label": "user"
+    },
+    {
+      "label": "ROLES",
+      "file_type": "code",
+      "source_file": "src/app/users/UsersClient.tsx",
+      "source_location": "L14",
+      "id": "users_usersclient_roles",
+      "community": 17,
+      "norm_label": "roles"
+    },
+    {
+      "label": "UsersClient()",
+      "file_type": "code",
+      "source_file": "src/app/users/UsersClient.tsx",
+      "source_location": "L16",
+      "id": "users_usersclient_usersclient",
+      "community": 17,
+      "norm_label": "usersclient()"
+    },
+    {
+      "label": "UsersList.tsx",
+      "file_type": "code",
+      "source_file": "src/app/users/UsersList.tsx",
+      "source_location": "L1",
+      "id": "src_app_users_userslist_tsx",
+      "community": 31,
+      "norm_label": "userslist.tsx"
+    },
+    {
+      "label": "UsersList()",
+      "file_type": "code",
+      "source_file": "src/app/users/UsersList.tsx",
+      "source_location": "L6",
+      "id": "users_userslist_userslist",
+      "community": 31,
+      "norm_label": "userslist()"
+    },
+    {
+      "label": "route.ts",
+      "file_type": "code",
+      "source_file": "src/app/api/chat/route.ts",
+      "source_location": "L1",
+      "id": "src_app_api_chat_route_ts",
+      "community": 0,
+      "norm_label": "route.ts"
+    },
+    {
+      "label": "POST()",
+      "file_type": "code",
+      "source_file": "src/app/api/chat/route.ts",
+      "source_location": "L32",
+      "id": "chat_route_post",
+      "community": 0,
+      "norm_label": "post()"
+    },
+    {
+      "label": "route.ts",
+      "file_type": "code",
+      "source_file": "src/app/api/auth/register/route.ts",
+      "source_location": "L1",
+      "id": "src_app_api_auth_register_route_ts",
+      "community": 21,
+      "norm_label": "route.ts"
+    },
+    {
+      "label": "prisma",
+      "file_type": "code",
+      "source_file": "src/app/api/auth/register/route.ts",
+      "source_location": "L5",
+      "id": "register_route_prisma",
+      "community": 21,
+      "norm_label": "prisma"
+    },
+    {
+      "label": "POST()",
+      "file_type": "code",
+      "source_file": "src/app/api/auth/register/route.ts",
+      "source_location": "L7",
+      "id": "register_route_post",
+      "community": 21,
+      "norm_label": "post()"
+    },
+    {
+      "label": "route.ts",
+      "file_type": "code",
+      "source_file": "src/app/api/auth/[...nextauth]/route.ts",
+      "source_location": "L1",
+      "id": "src_app_api_auth_nextauth_route_ts",
+      "community": 0,
+      "norm_label": "route.ts"
+    },
+    {
+      "label": "handler",
+      "file_type": "code",
+      "source_file": "src/app/api/auth/[...nextauth]/route.ts",
+      "source_location": "L4",
+      "id": "nextauth_route_handler",
+      "community": 0,
+      "norm_label": "handler"
+    },
+    {
+      "label": "route.ts",
+      "file_type": "code",
+      "source_file": "src/app/api/auth/invitation/route.ts",
+      "source_location": "L1",
+      "id": "src_app_api_auth_invitation_route_ts",
+      "community": 22,
+      "norm_label": "route.ts"
+    },
+    {
+      "label": "prisma",
+      "file_type": "code",
+      "source_file": "src/app/api/auth/invitation/route.ts",
+      "source_location": "L4",
+      "id": "invitation_route_prisma",
+      "community": 22,
+      "norm_label": "prisma"
+    },
+    {
+      "label": "GET()",
+      "file_type": "code",
+      "source_file": "src/app/api/auth/invitation/route.ts",
+      "source_location": "L6",
+      "id": "invitation_route_get",
+      "community": 22,
+      "norm_label": "get()"
+    },
+    {
+      "label": "route.ts",
+      "file_type": "code",
+      "source_file": "src/app/api/projects/route.ts",
+      "source_location": "L1",
+      "id": "src_app_api_projects_route_ts",
+      "community": 0,
+      "norm_label": "route.ts"
+    },
+    {
+      "label": "prisma",
+      "file_type": "code",
+      "source_file": "src/app/api/admin/projects/route.ts",
+      "source_location": "L6",
+      "id": "projects_route_prisma",
+      "community": 0,
+      "norm_label": "prisma"
+    },
+    {
+      "label": "GET()",
+      "file_type": "code",
+      "source_file": "src/app/api/admin/projects/route.ts",
+      "source_location": "L8",
+      "id": "projects_route_get",
+      "community": 0,
+      "norm_label": "get()"
+    },
+    {
+      "label": "POST()",
+      "file_type": "code",
+      "source_file": "src/app/api/admin/projects/route.ts",
+      "source_location": "L34",
+      "id": "projects_route_post",
+      "community": 0,
+      "norm_label": "post()"
+    },
+    {
+      "label": "DELETE()",
+      "file_type": "code",
+      "source_file": "src/app/api/projects/route.ts",
+      "source_location": "L83",
+      "id": "projects_route_delete",
+      "community": 0,
+      "norm_label": "delete()"
+    },
+    {
+      "label": "route.ts",
+      "file_type": "code",
+      "source_file": "src/app/api/admin/projects/route.ts",
+      "source_location": "L1",
+      "id": "src_app_api_admin_projects_route_ts",
+      "community": 0,
+      "norm_label": "route.ts"
+    },
+    {
+      "label": "route.ts",
+      "file_type": "code",
+      "source_file": "src/app/api/admin/projects/[projectId]/logs/route.ts",
+      "source_location": "L1",
+      "id": "src_app_api_admin_projects_projectid_logs_route_ts",
+      "community": 0,
+      "norm_label": "route.ts"
+    },
+    {
+      "label": "prisma",
+      "file_type": "code",
+      "source_file": "src/app/api/admin/projects/[projectId]/logs/route.ts",
+      "source_location": "L6",
+      "id": "logs_route_prisma",
+      "community": 0,
+      "norm_label": "prisma"
+    },
+    {
+      "label": "GET()",
+      "file_type": "code",
+      "source_file": "src/app/api/admin/projects/[projectId]/logs/route.ts",
+      "source_location": "L8",
+      "id": "logs_route_get",
+      "community": 0,
+      "norm_label": "get()"
+    },
+    {
+      "label": "route.ts",
+      "file_type": "code",
+      "source_file": "src/app/api/admin/projects/share/route.ts",
+      "source_location": "L1",
+      "id": "src_app_api_admin_projects_share_route_ts",
+      "community": 0,
+      "norm_label": "route.ts"
+    },
+    {
+      "label": "prisma",
+      "file_type": "code",
+      "source_file": "src/app/api/admin/projects/share/route.ts",
+      "source_location": "L6",
+      "id": "share_route_prisma",
+      "community": 0,
+      "norm_label": "prisma"
+    },
+    {
+      "label": "POST()",
+      "file_type": "code",
+      "source_file": "src/app/api/admin/projects/share/route.ts",
+      "source_location": "L8",
+      "id": "share_route_post",
+      "community": 0,
+      "norm_label": "post()"
+    },
+    {
+      "label": "route.ts",
+      "file_type": "code",
+      "source_file": "src/app/api/admin/users/route.ts",
+      "source_location": "L1",
+      "id": "src_app_api_admin_users_route_ts",
+      "community": 9,
+      "norm_label": "route.ts"
+    },
+    {
+      "label": "prisma",
+      "file_type": "code",
+      "source_file": "src/app/api/admin/users/route.ts",
+      "source_location": "L7",
+      "id": "users_route_prisma",
+      "community": 9,
+      "norm_label": "prisma"
+    },
+    {
+      "label": "guard()",
+      "file_type": "code",
+      "source_file": "src/app/api/admin/users/route.ts",
+      "source_location": "L9",
+      "id": "users_route_guard",
+      "community": 9,
+      "norm_label": "guard()"
+    },
+    {
+      "label": "GET()",
+      "file_type": "code",
+      "source_file": "src/app/api/admin/users/route.ts",
+      "source_location": "L16",
+      "id": "users_route_get",
+      "community": 9,
+      "norm_label": "get()"
+    },
+    {
+      "label": "POST()",
+      "file_type": "code",
+      "source_file": "src/app/api/admin/users/route.ts",
+      "source_location": "L27",
+      "id": "users_route_post",
+      "community": 9,
+      "norm_label": "post()"
+    },
+    {
+      "label": "PATCH()",
+      "file_type": "code",
+      "source_file": "src/app/api/admin/users/route.ts",
+      "source_location": "L55",
+      "id": "users_route_patch",
+      "community": 9,
+      "norm_label": "patch()"
+    },
+    {
+      "label": "DELETE()",
+      "file_type": "code",
+      "source_file": "src/app/api/admin/users/route.ts",
+      "source_location": "L74",
+      "id": "users_route_delete",
+      "community": 9,
+      "norm_label": "delete()"
+    },
+    {
+      "label": "route.ts",
+      "file_type": "code",
+      "source_file": "src/app/api/admin/invitations/route.ts",
+      "source_location": "L1",
+      "id": "src_app_api_admin_invitations_route_ts",
+      "community": 0,
+      "norm_label": "route.ts"
+    },
+    {
+      "label": "prisma",
+      "file_type": "code",
+      "source_file": "src/app/api/admin/invitations/route.ts",
+      "source_location": "L7",
+      "id": "invitations_route_prisma",
+      "community": 0,
+      "norm_label": "prisma"
+    },
+    {
+      "label": "POST()",
+      "file_type": "code",
+      "source_file": "src/app/api/admin/invitations/route.ts",
+      "source_location": "L9",
+      "id": "invitations_route_post",
+      "community": 0,
+      "norm_label": "post()"
+    },
+    {
+      "label": "GET()",
+      "file_type": "code",
+      "source_file": "src/app/api/admin/invitations/route.ts",
+      "source_location": "L49",
+      "id": "invitations_route_get",
+      "community": 0,
+      "norm_label": "get()"
+    },
+    {
+      "label": "route.ts",
+      "file_type": "code",
+      "source_file": "src/app/api/vscode/open/route.ts",
+      "source_location": "L1",
+      "id": "src_app_api_vscode_open_route_ts",
+      "community": 0,
+      "norm_label": "route.ts"
+    },
+    {
+      "label": "prisma",
+      "file_type": "code",
+      "source_file": "src/app/api/vscode/open/route.ts",
+      "source_location": "L7",
+      "id": "open_route_prisma",
+      "community": 0,
+      "norm_label": "prisma"
+    },
+    {
+      "label": "GET()",
+      "file_type": "code",
+      "source_file": "src/app/api/vscode/open/route.ts",
+      "source_location": "L9",
+      "id": "open_route_get",
+      "community": 0,
+      "norm_label": "get()"
+    },
+    {
+      "label": "page.tsx",
+      "file_type": "code",
+      "source_file": "src/app/skills/page.tsx",
+      "source_location": "L1",
+      "id": "src_app_skills_page_tsx",
+      "community": 23,
+      "norm_label": "page.tsx"
+    },
+    {
+      "label": "categories",
+      "file_type": "code",
+      "source_file": "src/app/skills/page.tsx",
+      "source_location": "L6",
+      "id": "skills_page_categories",
+      "community": 23,
+      "norm_label": "categories"
+    },
+    {
+      "label": "SkillsPage()",
+      "file_type": "code",
+      "source_file": "src/app/skills/page.tsx",
+      "source_location": "L15",
+      "id": "skills_page_skillspage",
+      "community": 23,
+      "norm_label": "skillspage()"
+    },
+    {
+      "label": "page.tsx",
+      "file_type": "code",
+      "source_file": "src/app/login/page.tsx",
+      "source_location": "L1",
+      "id": "src_app_login_page_tsx",
+      "community": 32,
+      "norm_label": "page.tsx"
+    },
+    {
+      "label": "LoginPage()",
+      "file_type": "code",
+      "source_file": "src/app/login/page.tsx",
+      "source_location": "L8",
+      "id": "login_page_loginpage",
+      "community": 32,
+      "norm_label": "loginpage()"
+    },
+    {
+      "label": "ThemeSwitcher.tsx",
+      "file_type": "code",
+      "source_file": "src/components/ThemeSwitcher.tsx",
+      "source_location": "L1",
+      "id": "src_components_themeswitcher_tsx",
+      "community": 3,
+      "norm_label": "themeswitcher.tsx"
+    },
+    {
+      "label": "Theme",
+      "file_type": "code",
+      "source_file": "src/components/ThemeSwitcher.tsx",
+      "source_location": "L5",
+      "id": "components_themeswitcher_theme",
+      "community": 3,
+      "norm_label": "theme"
+    },
+    {
+      "label": "THEMES",
+      "file_type": "code",
+      "source_file": "src/components/ThemeSwitcher.tsx",
+      "source_location": "L7",
+      "id": "components_themeswitcher_themes",
+      "community": 3,
+      "norm_label": "themes"
+    },
+    {
+      "label": "ThemeSwitcher()",
+      "file_type": "code",
+      "source_file": "src/components/ThemeSwitcher.tsx",
+      "source_location": "L13",
+      "id": "components_themeswitcher_themeswitcher",
+      "community": 3,
+      "norm_label": "themeswitcher()"
+    },
+    {
+      "label": "Navbar.tsx",
+      "file_type": "code",
+      "source_file": "src/components/Navbar.tsx",
+      "source_location": "L1",
+      "id": "src_components_navbar_tsx",
+      "community": 3,
+      "norm_label": "navbar.tsx"
+    },
+    {
+      "label": "Navbar()",
+      "file_type": "code",
+      "source_file": "src/components/Navbar.tsx",
+      "source_location": "L8",
+      "id": "components_navbar_navbar",
+      "community": 3,
+      "norm_label": "navbar()"
+    },
+    {
+      "label": "AIAssistant.tsx",
+      "file_type": "code",
+      "source_file": "src/components/AIAssistant.tsx",
+      "source_location": "L1",
+      "id": "src_components_aiassistant_tsx",
+      "community": 3,
+      "norm_label": "aiassistant.tsx"
+    },
+    {
+      "label": "AIAssistant()",
+      "file_type": "code",
+      "source_file": "src/components/AIAssistant.tsx",
+      "source_location": "L6",
+      "id": "components_aiassistant_aiassistant",
+      "community": 3,
+      "norm_label": "aiassistant()"
+    },
+    {
+      "label": "AdminQuickOps.tsx",
+      "file_type": "code",
+      "source_file": "src/components/AdminQuickOps.tsx",
+      "source_location": "L1",
+      "id": "src_components_adminquickops_tsx",
+      "community": 0,
+      "norm_label": "adminquickops.tsx"
+    },
+    {
+      "label": "ops",
+      "file_type": "code",
+      "source_file": "src/components/AdminQuickOps.tsx",
+      "source_location": "L5",
+      "id": "components_adminquickops_ops",
+      "community": 0,
+      "norm_label": "ops"
+    },
+    {
+      "label": "AdminQuickOps()",
+      "file_type": "code",
+      "source_file": "src/components/AdminQuickOps.tsx",
+      "source_location": "L12",
+      "id": "components_adminquickops_adminquickops",
+      "community": 0,
+      "norm_label": "adminquickops()"
+    },
+    {
+      "label": "Providers.tsx",
+      "file_type": "code",
+      "source_file": "src/components/Providers.tsx",
+      "source_location": "L1",
+      "id": "src_components_providers_tsx",
+      "community": 3,
+      "norm_label": "providers.tsx"
+    },
+    {
+      "label": "Providers()",
+      "file_type": "code",
+      "source_file": "src/components/Providers.tsx",
+      "source_location": "L9",
+      "id": "components_providers_providers",
+      "community": 3,
+      "norm_label": "providers()"
+    },
+    {
+      "label": "PersonalTodo.tsx",
+      "file_type": "code",
+      "source_file": "src/components/PersonalTodo.tsx",
+      "source_location": "L1",
+      "id": "src_components_personaltodo_tsx",
+      "community": 13,
+      "norm_label": "personaltodo.tsx"
+    },
+    {
+      "label": "Priority",
+      "file_type": "code",
+      "source_file": "src/components/PersonalTodo.tsx",
+      "source_location": "L6",
+      "id": "components_personaltodo_priority",
+      "community": 13,
+      "norm_label": "priority"
+    },
+    {
+      "label": "TodoItem",
+      "file_type": "code",
+      "source_file": "src/components/PersonalTodo.tsx",
+      "source_location": "L7",
+      "id": "components_personaltodo_todoitem",
+      "community": 13,
+      "norm_label": "todoitem"
+    },
+    {
+      "label": "PRIORITY_CONFIG",
+      "file_type": "code",
+      "source_file": "src/components/PersonalTodo.tsx",
+      "source_location": "L15",
+      "id": "components_personaltodo_priority_config",
+      "community": 13,
+      "norm_label": "priority_config"
+    },
+    {
+      "label": "PersonalTodo()",
+      "file_type": "code",
+      "source_file": "src/components/PersonalTodo.tsx",
+      "source_location": "L21",
+      "id": "components_personaltodo_personaltodo",
+      "community": 13,
+      "norm_label": "personaltodo()"
+    },
+    {
+      "label": "vscode-manager.ts",
+      "file_type": "code",
+      "source_file": "src/lib/vscode-manager.ts",
+      "source_location": "L1",
+      "id": "src_lib_vscode_manager_ts",
+      "community": 1,
+      "norm_label": "vscode-manager.ts"
+    },
+    {
+      "label": "VSCodeInstance",
+      "file_type": "code",
+      "source_file": "src/lib/vscode-manager.ts",
+      "source_location": "L5",
+      "id": "lib_vscode_manager_vscodeinstance",
+      "community": 1,
+      "norm_label": "vscodeinstance"
+    },
+    {
+      "label": "VSCodeManager",
+      "file_type": "code",
+      "source_file": "src/lib/vscode-manager.ts",
+      "source_location": "L11",
+      "id": "lib_vscode_manager_vscodemanager",
+      "community": 1,
+      "norm_label": "vscodemanager"
+    },
+    {
+      "label": ".constructor()",
+      "file_type": "code",
+      "source_file": "src/lib/vscode-manager.ts",
+      "source_location": "L16",
+      "id": "lib_vscode_manager_vscodemanager_constructor",
+      "community": 1,
+      "norm_label": ".constructor()"
+    },
+    {
+      "label": ".getInstance()",
+      "file_type": "code",
+      "source_file": "src/lib/vscode-manager.ts",
+      "source_location": "L18",
+      "id": "lib_vscode_manager_vscodemanager_getinstance",
+      "community": 1,
+      "norm_label": ".getinstance()"
+    },
+    {
+      "label": ".startInstance()",
+      "file_type": "code",
+      "source_file": "src/lib/vscode-manager.ts",
+      "source_location": "L25",
+      "id": "lib_vscode_manager_vscodemanager_startinstance",
+      "community": 1,
+      "norm_label": ".startinstance()"
+    },
+    {
+      "label": ".stopInstance()",
+      "file_type": "code",
+      "source_file": "src/lib/vscode-manager.ts",
+      "source_location": "L56",
+      "id": "lib_vscode_manager_vscodemanager_stopinstance",
+      "community": 1,
+      "norm_label": ".stopinstance()"
+    },
+    {
+      "label": ".getPort()",
+      "file_type": "code",
+      "source_file": "src/lib/vscode-manager.ts",
+      "source_location": "L64",
+      "id": "lib_vscode_manager_vscodemanager_getport",
+      "community": 1,
+      "norm_label": ".getport()"
+    },
+    {
+      "label": "permissions.ts",
+      "file_type": "code",
+      "source_file": "src/lib/permissions.ts",
+      "source_location": "L1",
+      "id": "src_lib_permissions_ts",
+      "community": 14,
+      "norm_label": "permissions.ts"
+    },
+    {
+      "label": "Role",
+      "file_type": "code",
+      "source_file": "src/lib/permissions.ts",
+      "source_location": "L1",
+      "id": "lib_permissions_role",
+      "community": 14,
+      "norm_label": "role"
+    },
+    {
+      "label": "PERMISSIONS",
+      "file_type": "code",
+      "source_file": "src/lib/permissions.ts",
+      "source_location": "L3",
+      "id": "lib_permissions_permissions",
+      "community": 14,
+      "norm_label": "permissions"
+    },
+    {
+      "label": "canPerform()",
+      "file_type": "code",
+      "source_file": "src/lib/permissions.ts",
+      "source_location": "L11",
+      "id": "lib_permissions_canperform",
+      "community": 14,
+      "norm_label": "canperform()"
+    },
+    {
+      "label": "permissions.test.ts",
+      "file_type": "code",
+      "source_file": "src/lib/permissions.test.ts",
+      "source_location": "L1",
+      "id": "src_lib_permissions_test_ts",
+      "community": 14,
+      "norm_label": "permissions.test.ts"
+    },
+    {
+      "label": "auth.ts",
+      "file_type": "code",
+      "source_file": "src/lib/auth.ts",
+      "source_location": "L1",
+      "id": "src_lib_auth_ts",
+      "community": 0,
+      "norm_label": "auth.ts"
+    },
+    {
+      "label": "prisma",
+      "file_type": "code",
+      "source_file": "src/lib/auth.ts",
+      "source_location": "L7",
+      "id": "lib_auth_prisma",
+      "community": 0,
+      "norm_label": "prisma"
+    },
+    {
+      "label": "authOptions",
+      "file_type": "code",
+      "source_file": "src/lib/auth.ts",
+      "source_location": "L9",
+      "id": "lib_auth_authoptions",
+      "community": 0,
+      "norm_label": "authoptions"
+    },
+    {
+      "label": "mail.ts",
+      "file_type": "code",
+      "source_file": "src/lib/mail.ts",
+      "source_location": "L1",
+      "id": "src_lib_mail_ts",
+      "community": 18,
+      "norm_label": "mail.ts"
+    },
+    {
+      "label": "transporter",
+      "file_type": "code",
+      "source_file": "src/lib/mail.ts",
+      "source_location": "L3",
+      "id": "lib_mail_transporter",
+      "community": 18,
+      "norm_label": "transporter"
+    },
+    {
+      "label": "sendInvitationEmail()",
+      "file_type": "code",
+      "source_file": "src/lib/mail.ts",
+      "source_location": "L13",
+      "id": "lib_mail_sendinvitationemail",
+      "community": 18,
+      "norm_label": "sendinvitationemail()"
+    },
+    {
+      "label": "sendPasswordResetEmail()",
+      "file_type": "code",
+      "source_file": "src/lib/mail.ts",
+      "source_location": "L42",
+      "id": "lib_mail_sendpasswordresetemail",
+      "community": 18,
+      "norm_label": "sendpasswordresetemail()"
+    },
+    {
+      "label": "Gatekeeper (VSCode Lab)",
+      "file_type": "document",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/package.json",
+      "id": "gatekeeper_project",
+      "community": 7,
+      "norm_label": "gatekeeper (vscode lab)"
+    },
+    {
+      "label": "Next.js 16 (App Router)",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/package.json",
+      "id": "gatekeeper_framework_nextjs16",
+      "community": 7,
+      "norm_label": "next.js 16 (app router)"
+    },
+    {
+      "label": "PostgreSQL Database",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/prisma/schema.prisma",
+      "id": "gatekeeper_database_postgresql",
+      "community": 7,
+      "norm_label": "postgresql database"
+    },
+    {
+      "label": "Prisma ORM",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/prisma/schema.prisma",
+      "id": "gatekeeper_orm_prisma",
+      "community": 2,
+      "norm_label": "prisma orm"
+    },
+    {
+      "label": "NextAuth.js v4",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/lib/auth.ts",
+      "id": "gatekeeper_auth_nextauth",
+      "community": 7,
+      "norm_label": "nextauth.js v4"
+    },
+    {
+      "label": "Credentials Auth Provider",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/lib/auth.ts",
+      "id": "gatekeeper_auth_credentials",
+      "community": 7,
+      "norm_label": "credentials auth provider"
+    },
+    {
+      "label": "JWT Session Strategy",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/lib/auth.ts",
+      "id": "gatekeeper_auth_jwt",
+      "community": 7,
+      "norm_label": "jwt session strategy"
+    },
+    {
+      "label": "Role-Based Access Control (RBAC)",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/lib/auth.ts",
+      "id": "gatekeeper_rbac_system",
+      "community": 7,
+      "norm_label": "role-based access control (rbac)"
+    },
+    {
+      "label": "ADMIN Role",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/prisma/schema.prisma",
+      "id": "gatekeeper_role_admin",
+      "community": 2,
+      "norm_label": "admin role"
+    },
+    {
+      "label": "QA Role",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/prisma/schema.prisma",
+      "id": "gatekeeper_role_qa",
+      "community": 2,
+      "norm_label": "qa role"
+    },
+    {
+      "label": "DEPLOYER Role",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/prisma/schema.prisma",
+      "id": "gatekeeper_role_deployer",
+      "community": 2,
+      "norm_label": "deployer role"
+    },
+    {
+      "label": "USER Role",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/prisma/schema.prisma",
+      "id": "gatekeeper_role_user",
+      "community": 2,
+      "norm_label": "user role"
+    },
+    {
+      "label": "User Model",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/prisma/schema.prisma",
+      "id": "gatekeeper_model_user",
+      "community": 2,
+      "norm_label": "user model"
+    },
+    {
+      "label": "Invitation Model",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/prisma/schema.prisma",
+      "id": "gatekeeper_model_invitation",
+      "community": 2,
+      "norm_label": "invitation model"
+    },
+    {
+      "label": "Project Model",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/prisma/schema.prisma",
+      "id": "gatekeeper_model_project",
+      "community": 2,
+      "norm_label": "project model"
+    },
+    {
+      "label": "SharedProject Model",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/prisma/schema.prisma",
+      "id": "gatekeeper_model_sharedproject",
+      "community": 2,
+      "norm_label": "sharedproject model"
+    },
+    {
+      "label": "Instance Model",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/prisma/schema.prisma",
+      "id": "gatekeeper_model_instance",
+      "community": 2,
+      "norm_label": "instance model"
+    },
+    {
+      "label": "UsageLog Model",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/prisma/schema.prisma",
+      "id": "gatekeeper_model_usagelog",
+      "community": 2,
+      "norm_label": "usagelog model"
+    },
+    {
+      "label": "Custom HTTP Server (server.ts)",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/server.ts",
+      "id": "gatekeeper_server_custom",
+      "community": 7,
+      "norm_label": "custom http server (server.ts)"
+    },
+    {
+      "label": "HTTP Proxy to VS Code Instances",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/server.ts",
+      "id": "gatekeeper_proxy_http",
+      "community": 7,
+      "norm_label": "http proxy to vs code instances"
+    },
+    {
+      "label": "WebSocket Proxy to VS Code Instances",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/server.ts",
+      "id": "gatekeeper_proxy_websocket",
+      "community": 7,
+      "norm_label": "websocket proxy to vs code instances"
+    },
+    {
+      "label": "VSCodeManager Singleton",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/lib/vscode-manager.ts",
+      "id": "gatekeeper_vscodemanager",
+      "community": 7,
+      "norm_label": "vscodemanager singleton"
+    },
+    {
+      "label": "code-server Process Spawner",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/lib/vscode-manager.ts",
+      "id": "gatekeeper_vscode_spawner",
+      "community": 7,
+      "norm_label": "code-server process spawner"
+    },
+    {
+      "label": "Permissions Library",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/lib/permissions.ts",
+      "id": "gatekeeper_permissions_lib",
+      "community": 2,
+      "norm_label": "permissions library"
+    },
+    {
+      "label": "Email Service (Nodemailer)",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/lib/mail.ts",
+      "id": "gatekeeper_mail_service",
+      "community": 2,
+      "norm_label": "email service (nodemailer)"
+    },
+    {
+      "label": "Login Page",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/login/page.tsx",
+      "id": "gatekeeper_page_login",
+      "community": 4,
+      "norm_label": "login page"
+    },
+    {
+      "label": "Register Page",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/register/page.tsx",
+      "id": "gatekeeper_page_register",
+      "community": 38,
+      "norm_label": "register page"
+    },
+    {
+      "label": "Forgot Password Page",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/forgot-password",
+      "id": "gatekeeper_page_forgot_password",
+      "community": 39,
+      "norm_label": "forgot password page"
+    },
+    {
+      "label": "Dashboard Page",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/dashboard/page.tsx",
+      "id": "gatekeeper_page_dashboard",
+      "community": 5,
+      "norm_label": "dashboard page"
+    },
+    {
+      "label": "Projects Page",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/projects/page.tsx",
+      "id": "gatekeeper_page_projects",
+      "community": 2,
+      "norm_label": "projects page"
+    },
+    {
+      "label": "Activity Page",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/activity/page.tsx",
+      "id": "gatekeeper_page_activity",
+      "community": 5,
+      "norm_label": "activity page"
+    },
+    {
+      "label": "AI Lab Page",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/ai-lab/page.tsx",
+      "id": "gatekeeper_page_ailab",
+      "community": 5,
+      "norm_label": "ai lab page"
+    },
+    {
+      "label": "Admin Command Center Dashboard",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/admin/dashboard/page.tsx",
+      "id": "gatekeeper_page_admin_dashboard",
+      "community": 4,
+      "norm_label": "admin command center dashboard"
+    },
+    {
+      "label": "Admin Invitation Panel",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/admin/page.tsx",
+      "id": "gatekeeper_page_admin",
+      "community": 40,
+      "norm_label": "admin invitation panel"
+    },
+    {
+      "label": "Admin Projects Page",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/admin/projects/page.tsx",
+      "id": "gatekeeper_page_admin_projects",
+      "community": 4,
+      "norm_label": "admin projects page"
+    },
+    {
+      "label": "Users Management Page",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/users/page.tsx",
+      "id": "gatekeeper_page_users",
+      "community": 5,
+      "norm_label": "users management page"
+    },
+    {
+      "label": "API /api/auth/[...nextauth]",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/api/auth/[...nextauth]/route.ts",
+      "id": "gatekeeper_api_auth",
+      "community": 41,
+      "norm_label": "api /api/auth/[...nextauth]"
+    },
+    {
+      "label": "API /api/auth/register",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/api/auth/register",
+      "id": "gatekeeper_api_register",
+      "community": 42,
+      "norm_label": "api /api/auth/register"
+    },
+    {
+      "label": "API /api/auth/invitation",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/api/auth/invitation/route.ts",
+      "id": "gatekeeper_api_invitation",
+      "community": 2,
+      "norm_label": "api /api/auth/invitation"
+    },
+    {
+      "label": "API /api/projects",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/api/projects/route.ts",
+      "id": "gatekeeper_api_projects",
+      "community": 2,
+      "norm_label": "api /api/projects"
+    },
+    {
+      "label": "API /api/admin/users",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/api/admin/users/route.ts",
+      "id": "gatekeeper_api_admin_users",
+      "community": 2,
+      "norm_label": "api /api/admin/users"
+    },
+    {
+      "label": "API /api/admin/projects",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/api/admin/projects",
+      "id": "gatekeeper_api_admin_projects",
+      "community": 43,
+      "norm_label": "api /api/admin/projects"
+    },
+    {
+      "label": "API /api/admin/invitations",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/api/admin/invitations",
+      "id": "gatekeeper_api_admin_invitations",
+      "community": 2,
+      "norm_label": "api /api/admin/invitations"
+    },
+    {
+      "label": "API /api/chat (AI Proxy)",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/api/chat/route.ts",
+      "id": "gatekeeper_api_chat",
+      "community": 4,
+      "norm_label": "api /api/chat (ai proxy)"
+    },
+    {
+      "label": "API /api/vscode/open",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/api/vscode/open/route.ts",
+      "id": "gatekeeper_api_vscode_open",
+      "community": 2,
+      "norm_label": "api /api/vscode/open"
+    },
+    {
+      "label": "Navbar Component",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/components/Navbar.tsx",
+      "id": "gatekeeper_component_navbar",
+      "community": 5,
+      "norm_label": "navbar component"
+    },
+    {
+      "label": "Providers Component (Session+Theme+Navbar+AI)",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/components/Providers.tsx",
+      "id": "gatekeeper_component_providers",
+      "community": 4,
+      "norm_label": "providers component (session+theme+navbar+ai)"
+    },
+    {
+      "label": "ThemeSwitcher Component",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/components/ThemeSwitcher.tsx",
+      "id": "gatekeeper_component_themeswitcher",
+      "community": 5,
+      "norm_label": "themeswitcher component"
+    },
+    {
+      "label": "AdminQuickOps Component",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/components/AdminQuickOps.tsx",
+      "id": "gatekeeper_component_adminquickops",
+      "community": 4,
+      "norm_label": "adminquickops component"
+    },
+    {
+      "label": "AIAssistant Component (Floating AI)",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/components/AIAssistant.tsx",
+      "id": "gatekeeper_component_aiassistant",
+      "community": 4,
+      "norm_label": "aiassistant component (floating ai)"
+    },
+    {
+      "label": "PersonalTodo Component",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/components/PersonalTodo.tsx",
+      "id": "gatekeeper_component_personaltodo",
+      "community": 5,
+      "norm_label": "personaltodo component"
+    },
+    {
+      "label": "ThemeContext (dark/intermediate/light)",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/context/ThemeContext.tsx",
+      "id": "gatekeeper_themecontext",
+      "community": 4,
+      "norm_label": "themecontext (dark/intermediate/light)"
+    },
+    {
+      "label": "Liquid Modern Design System",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/globals.css",
+      "id": "gatekeeper_design_liquid_modern",
+      "community": 5,
+      "norm_label": "liquid modern design system"
+    },
+    {
+      "label": "Dark Theme (GitHub-style)",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/globals.css",
+      "id": "gatekeeper_theme_dark",
+      "community": 4,
+      "norm_label": "dark theme (github-style)"
+    },
+    {
+      "label": "Intermediate Theme (Mid)",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/globals.css",
+      "id": "gatekeeper_theme_intermediate",
+      "community": 4,
+      "norm_label": "intermediate theme (mid)"
+    },
+    {
+      "label": "Light Theme (Arctic)",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/globals.css",
+      "id": "gatekeeper_theme_light",
+      "community": 4,
+      "norm_label": "light theme (arctic)"
+    },
+    {
+      "label": "Ollama AI Proxy (ollama.labshub.cc)",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/api/chat/route.ts",
+      "id": "gatekeeper_ai_ollama_proxy",
+      "community": 4,
+      "norm_label": "ollama ai proxy (ollama.labshub.cc)"
+    },
+    {
+      "label": "DeepSeek R1 AI Model",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/ai-lab/page.tsx",
+      "id": "gatekeeper_ai_model_deepseek",
+      "community": 5,
+      "norm_label": "deepseek r1 ai model"
+    },
+    {
+      "label": "Llama 3.2 AI Model",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/ai-lab/page.tsx",
+      "id": "gatekeeper_ai_model_llama",
+      "community": 5,
+      "norm_label": "llama 3.2 ai model"
+    },
+    {
+      "label": "Mistral AI Model",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/ai-lab/page.tsx",
+      "id": "gatekeeper_ai_model_mistral",
+      "community": 5,
+      "norm_label": "mistral ai model"
+    },
+    {
+      "label": "Code Llama AI Model",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/ai-lab/page.tsx",
+      "id": "gatekeeper_ai_model_codellama",
+      "community": 5,
+      "norm_label": "code llama ai model"
+    },
+    {
+      "label": "Seed Users Script",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/prisma/seed.ts",
+      "id": "gatekeeper_seed_users",
+      "community": 2,
+      "norm_label": "seed users script"
+    },
+    {
+      "label": "Industrial E2E Test Suite",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/tests/industrial.spec.ts",
+      "id": "gatekeeper_test_industrial",
+      "community": 4,
+      "norm_label": "industrial e2e test suite"
+    },
+    {
+      "label": "Exploration Test Suite",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/tests/exploration.spec.ts",
+      "id": "gatekeeper_test_exploration",
+      "community": 44,
+      "norm_label": "exploration test suite"
+    },
+    {
+      "label": "Forensic Screenshot Utility",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/tests/forensic_screenshot.ts",
+      "id": "gatekeeper_test_forensic_screenshot",
+      "community": 45,
+      "norm_label": "forensic screenshot utility"
+    },
+    {
+      "label": "QA Full Audit Test Suite",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/tests/qa-full-audit.spec.ts",
+      "id": "gatekeeper_test_qa_full_audit",
+      "community": 46,
+      "norm_label": "qa full audit test suite"
+    },
+    {
+      "label": "Snapshot Test Suite",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/tests/snap.spec.ts",
+      "id": "gatekeeper_test_snap",
+      "community": 47,
+      "norm_label": "snapshot test suite"
+    },
+    {
+      "label": "Audit Test (audit.spec.ts)",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/audit.spec.ts",
+      "id": "gatekeeper_test_audit",
+      "community": 48,
+      "norm_label": "audit test (audit.spec.ts)"
+    },
+    {
+      "label": "Changelog v2.0",
+      "file_type": "document",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/CHANGELOG.md",
+      "id": "gatekeeper_changelog",
+      "community": 5,
+      "norm_label": "changelog v2.0"
+    },
+    {
+      "label": "README (Default Next.js)",
+      "file_type": "document",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/README.md",
+      "id": "gatekeeper_readme",
+      "community": 49,
+      "norm_label": "readme (default next.js)"
+    },
+    {
+      "label": "Platform Documentation",
+      "file_type": "document",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/DOCUMENTATION.md",
+      "id": "gatekeeper_documentation",
+      "community": 7,
+      "norm_label": "platform documentation"
+    },
+    {
+      "label": "AGENTS.md (Next.js 16 warnings)",
+      "file_type": "document",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/AGENTS.md",
+      "id": "gatekeeper_agents_doc",
+      "community": 7,
+      "norm_label": "agents.md (next.js 16 warnings)"
+    },
+    {
+      "label": "CLAUDE.md",
+      "file_type": "document",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/CLAUDE.md",
+      "id": "gatekeeper_claude_doc",
+      "community": 50,
+      "norm_label": "claude.md"
+    },
+    {
+      "label": "Login Error Screenshot",
+      "file_type": "image",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/login_error.png",
+      "id": "gatekeeper_screenshot_login_error",
+      "community": 4,
+      "norm_label": "login error screenshot"
+    },
+    {
+      "label": "Login Fixed Screenshot",
+      "file_type": "image",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/login_fixed.png",
+      "id": "gatekeeper_screenshot_login_fixed",
+      "community": 4,
+      "norm_label": "login fixed screenshot"
+    },
+    {
+      "label": "Logged In Dashboard Screenshot",
+      "file_type": "image",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/logged-in.png",
+      "id": "gatekeeper_screenshot_logged_in",
+      "community": 5,
+      "norm_label": "logged in dashboard screenshot"
+    },
+    {
+      "label": "Admin Dashboard Audit Screenshot",
+      "file_type": "image",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/admin_dashboard_audit.png",
+      "id": "gatekeeper_screenshot_admin_dashboard_audit",
+      "community": 4,
+      "norm_label": "admin dashboard audit screenshot"
+    },
+    {
+      "label": "Login Forensic Screenshot",
+      "file_type": "image",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/login_forensic.png",
+      "id": "gatekeeper_screenshot_login_forensic",
+      "community": 4,
+      "norm_label": "login forensic screenshot"
+    },
+    {
+      "label": "Visual Test: Login Page",
+      "file_type": "image",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/test-results/visual-now/01-login.png",
+      "id": "gatekeeper_screenshot_visual_login",
+      "community": 4,
+      "norm_label": "visual test: login page"
+    },
+    {
+      "label": "Visual Test: Dashboard",
+      "file_type": "image",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/test-results/visual-now/02-dashboard.png",
+      "id": "gatekeeper_screenshot_visual_dashboard",
+      "community": 5,
+      "norm_label": "visual test: dashboard"
+    },
+    {
+      "label": "Visual Test: Admin Page",
+      "file_type": "image",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/test-results/visual-now/03-admin.png",
+      "id": "gatekeeper_screenshot_visual_admin",
+      "community": 4,
+      "norm_label": "visual test: admin page"
+    },
+    {
+      "label": "Visual Test: Projects Page",
+      "file_type": "image",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/test-results/visual-now/04-projects.png",
+      "id": "gatekeeper_screenshot_visual_projects",
+      "community": 2,
+      "norm_label": "visual test: projects page"
+    },
+    {
+      "label": "Visual Test: Users Page",
+      "file_type": "image",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/test-results/visual-now/05-users.png",
+      "id": "gatekeeper_screenshot_visual_users",
+      "community": 5,
+      "norm_label": "visual test: users page"
+    },
+    {
+      "label": "UsersClient Component",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/users/UsersClient.tsx",
+      "id": "gatekeeper_component_usersclient",
+      "community": 5,
+      "norm_label": "usersclient component"
+    },
+    {
+      "label": "AdminProjectsList Component",
+      "file_type": "code",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/admin/projects/AdminProjectsList.tsx",
+      "id": "gatekeeper_component_adminprojectslist",
+      "community": 51,
+      "norm_label": "adminprojectslist component"
+    },
+    {
+      "label": "Changelog v2.0 Industrialization",
+      "file_type": "document",
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/CHANGELOG.md",
+      "id": "gatekeeper_changelog_v2",
+      "community": 5,
+      "norm_label": "changelog v2.0 industrialization"
+    }
+  ],
+  "links": [
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "postcss.config.mjs",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "postcss_config_mjs",
+      "target": "gatekeeper_postcss_config_config",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "jest.config.js",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "jest_config_js",
+      "target": "gatekeeper_jest_config_nextjest",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "jest.config.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "jest_config_js",
+      "target": "gatekeeper_jest_config_createjestconfig",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "jest.config.js",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "jest_config_js",
+      "target": "gatekeeper_jest_config_customjestconfig",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "master_audit.spec.ts",
+      "source_location": "L41",
+      "weight": 1.0,
+      "source": "master_audit_spec_ts",
+      "target": "gatekeeper_master_audit_spec_auditelements",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "server_ts",
+      "target": "gatekeeper_server_createserver",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "server_ts",
+      "target": "gatekeeper_server_parse",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "server_ts",
+      "target": "gatekeeper_server_next",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "server_ts",
+      "target": "gatekeeper_server_httpproxy",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "server_ts",
+      "target": "gatekeeper_server_gettoken",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "server_ts",
+      "target": "gatekeeper_server_prismaclient",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "server_ts",
+      "target": "src_lib_vscode_manager_ts",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "server_ts",
+      "target": "lib_vscode_manager_vscodemanager",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "server_ts",
+      "target": "gatekeeper_server_vscodemanager",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server.ts",
+      "source_location": "L10",
+      "weight": 1.0,
+      "source": "server_ts",
+      "target": "gatekeeper_server_app",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server.ts",
+      "source_location": "L11",
+      "weight": 1.0,
+      "source": "server_ts",
+      "target": "gatekeeper_server_handle",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server.ts",
+      "source_location": "L12",
+      "weight": 1.0,
+      "source": "server_ts",
+      "target": "gatekeeper_server_proxy",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server.ts",
+      "source_location": "L13",
+      "weight": 1.0,
+      "source": "server_ts",
+      "target": "gatekeeper_server_prisma",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server.ts",
+      "source_location": "L18",
+      "weight": 1.0,
+      "source": "server_ts",
+      "target": "gatekeeper_server_server",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server.ts",
+      "source_location": "L72",
+      "weight": 1.0,
+      "source": "server_ts",
+      "target": "gatekeeper_server_parsedurl",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server.ts",
+      "source_location": "L74",
+      "weight": 1.0,
+      "source": "server_ts",
+      "target": "gatekeeper_server_instancematch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server.ts",
+      "source_location": "L95",
+      "weight": 1.0,
+      "source": "server_ts",
+      "target": "gatekeeper_server_targetport",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "eslint.config.mjs",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "eslint_config_mjs",
+      "target": "gatekeeper_eslint_config_eslintconfig",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "next.config.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "next_config_ts",
+      "target": "gatekeeper_next_config_nextconfig",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "prisma/seed.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "prisma_seed_ts",
+      "target": "prisma_seed_prismaclient",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "prisma/seed.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "prisma_seed_ts",
+      "target": "prisma_seed_bcrypt",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "prisma/seed.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "prisma_seed_ts",
+      "target": "prisma_seed_prisma",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "prisma/seed.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "prisma_seed_ts",
+      "target": "prisma_seed_main",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/industrial.spec.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "tests_industrial_spec_ts",
+      "target": "tests_industrial_spec_users",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/industrial.spec.ts",
+      "source_location": "L36",
+      "weight": 1.0,
+      "source": "tests_industrial_spec_ts",
+      "target": "tests_industrial_spec_developermetric",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/industrial.spec.ts",
+      "source_location": "L37",
+      "weight": 1.0,
+      "source": "tests_industrial_spec_ts",
+      "target": "tests_industrial_spec_projectmetric",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/industrial.spec.ts",
+      "source_location": "L52",
+      "weight": 1.0,
+      "source": "tests_industrial_spec_ts",
+      "target": "tests_industrial_spec_createbtn",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/industrial.spec.ts",
+      "source_location": "L55",
+      "weight": 1.0,
+      "source": "tests_industrial_spec_ts",
+      "target": "tests_industrial_spec_nameinput",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/industrial.spec.ts",
+      "source_location": "L78",
+      "weight": 1.0,
+      "source": "tests_industrial_spec_ts",
+      "target": "tests_industrial_spec_overlay",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/industrial.spec.ts",
+      "source_location": "L82",
+      "weight": 1.0,
+      "source": "tests_industrial_spec_ts",
+      "target": "tests_industrial_spec_aiinput",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/industrial.spec.ts",
+      "source_location": "L89",
+      "weight": 1.0,
+      "source": "tests_industrial_spec_ts",
+      "target": "tests_industrial_spec_floatbtn",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/qa-full-audit.spec.ts",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "tests_qa_full_audit_spec_ts",
+      "target": "tests_qa_full_audit_spec_admin",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/qa-full-audit.spec.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "source": "tests_qa_full_audit_spec_ts",
+      "target": "tests_qa_full_audit_spec_qa_user",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/qa-full-audit.spec.ts",
+      "source_location": "L15",
+      "weight": 1.0,
+      "source": "tests_qa_full_audit_spec_ts",
+      "target": "tests_qa_full_audit_spec_loginas",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/qa-full-audit.spec.ts",
+      "source_location": "L23",
+      "weight": 1.0,
+      "source": "tests_qa_full_audit_spec_ts",
+      "target": "tests_qa_full_audit_spec_shot",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/qa-full-audit.spec.ts",
+      "source_location": "L70",
+      "weight": 1.0,
+      "source": "tests_qa_full_audit_spec_ts",
+      "target": "tests_qa_full_audit_spec_el",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/qa-full-audit.spec.ts",
+      "source_location": "L78",
+      "weight": 1.0,
+      "source": "tests_qa_full_audit_spec_ts",
+      "target": "tests_qa_full_audit_spec_statcards",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/qa-full-audit.spec.ts",
+      "source_location": "L84",
+      "weight": 1.0,
+      "source": "tests_qa_full_audit_spec_ts",
+      "target": "tests_qa_full_audit_spec_todoheading",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/qa-full-audit.spec.ts",
+      "source_location": "L122",
+      "weight": 1.0,
+      "source": "tests_qa_full_audit_spec_ts",
+      "target": "tests_qa_full_audit_spec_input",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/qa-full-audit.spec.ts",
+      "source_location": "L143",
+      "weight": 1.0,
+      "source": "tests_qa_full_audit_spec_ts",
+      "target": "tests_qa_full_audit_spec_checkbox",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/qa-full-audit.spec.ts",
+      "source_location": "L162",
+      "weight": 1.0,
+      "source": "tests_qa_full_audit_spec_ts",
+      "target": "tests_qa_full_audit_spec_priorityselect",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/qa-full-audit.spec.ts",
+      "source_location": "L184",
+      "weight": 1.0,
+      "source": "tests_qa_full_audit_spec_ts",
+      "target": "tests_qa_full_audit_spec_quickops",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/qa-full-audit.spec.ts",
+      "source_location": "L191",
+      "weight": 1.0,
+      "source": "tests_qa_full_audit_spec_ts",
+      "target": "tests_qa_full_audit_spec_devstat",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/qa-full-audit.spec.ts",
+      "source_location": "L211",
+      "weight": 1.0,
+      "source": "tests_qa_full_audit_spec_ts",
+      "target": "tests_qa_full_audit_spec_routes",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/qa-full-audit.spec.ts",
+      "source_location": "L223",
+      "weight": 1.0,
+      "source": "tests_qa_full_audit_spec_ts",
+      "target": "tests_qa_full_audit_spec_protectedroutes",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/qa-full-audit.spec.ts",
+      "source_location": "L238",
+      "weight": 1.0,
+      "source": "tests_qa_full_audit_spec_ts",
+      "target": "tests_qa_full_audit_spec_aibtn",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/qa-full-audit.spec.ts",
+      "source_location": "L258",
+      "weight": 1.0,
+      "source": "tests_qa_full_audit_spec_ts",
+      "target": "tests_qa_full_audit_spec_logoutbtn",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/snap.spec.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "tests_snap_spec_ts",
+      "target": "tests_snap_spec_admin",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/snap.spec.ts",
+      "source_location": "L10",
+      "weight": 1.0,
+      "source": "tests_snap_spec_ts",
+      "target": "tests_snap_spec_login",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/exploration.spec.ts",
+      "source_location": "L19",
+      "weight": 1.0,
+      "source": "tests_exploration_spec_ts",
+      "target": "tests_exploration_spec_skiplink",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/exploration.spec.ts",
+      "source_location": "L25",
+      "weight": 1.0,
+      "source": "tests_exploration_spec_ts",
+      "target": "tests_exploration_spec_themeswitcher",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/exploration.spec.ts",
+      "source_location": "L41",
+      "weight": 1.0,
+      "source": "tests_exploration_spec_ts",
+      "target": "tests_exploration_spec_quickactions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/exploration.spec.ts",
+      "source_location": "L62",
+      "weight": 1.0,
+      "source": "tests_exploration_spec_ts",
+      "target": "tests_exploration_spec_roleselect",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/ThemeContext.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "src_context_themecontext_tsx",
+      "target": "context_themecontext_theme",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/ThemeContext.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "src_context_themecontext_tsx",
+      "target": "context_themecontext_themecontexttype",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/ThemeContext.tsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "source": "src_context_themecontext_tsx",
+      "target": "context_themecontext_themecontext",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/ThemeContext.tsx",
+      "source_location": "L14",
+      "weight": 1.0,
+      "source": "src_context_themecontext_tsx",
+      "target": "context_themecontext_themeprovider",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/ThemeContext.tsx",
+      "source_location": "L36",
+      "weight": 1.0,
+      "source": "src_context_themecontext_tsx",
+      "target": "context_themecontext_usetheme",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Providers.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "src_components_providers_tsx",
+      "target": "src_context_themecontext_tsx",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Providers.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "src_components_providers_tsx",
+      "target": "context_themecontext_themeprovider",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/layout.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "src_app_layout_tsx",
+      "target": "src_components_providers_tsx",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/layout.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "src_app_layout_tsx",
+      "target": "components_providers_providers",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/layout.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "src_app_layout_tsx",
+      "target": "app_layout_inter",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/layout.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "src_app_layout_tsx",
+      "target": "app_layout_metadata",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/layout.tsx",
+      "source_location": "L13",
+      "weight": 1.0,
+      "source": "src_app_layout_tsx",
+      "target": "app_layout_rootlayout",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/page.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "src_app_page_tsx",
+      "target": "app_page_loginpage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/ai-lab/page.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "src_app_ai_lab_page_tsx",
+      "target": "ai_lab_page_message",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/ai-lab/page.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "src_app_ai_lab_page_tsx",
+      "target": "ai_lab_page_models",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/ai-lab/page.tsx",
+      "source_location": "L15",
+      "weight": 1.0,
+      "source": "src_app_ai_lab_page_tsx",
+      "target": "ai_lab_page_suggestions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/ai-lab/page.tsx",
+      "source_location": "L17",
+      "weight": 1.0,
+      "source": "src_app_ai_lab_page_tsx",
+      "target": "ai_lab_page_ailabpage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/activity/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_app_activity_page_tsx",
+      "target": "src_lib_auth_ts",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/activity/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_app_activity_page_tsx",
+      "target": "lib_auth_authoptions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/activity/page.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "src_app_activity_page_tsx",
+      "target": "activity_page_prisma",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/activity/page.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "src_app_activity_page_tsx",
+      "target": "activity_page_action_icon",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/activity/page.tsx",
+      "source_location": "L17",
+      "weight": 1.0,
+      "source": "src_app_activity_page_tsx",
+      "target": "activity_page_activitypage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/projects/page.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "src_app_projects_page_tsx",
+      "target": "projects_page_project",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/projects/page.tsx",
+      "source_location": "L17",
+      "weight": 1.0,
+      "source": "src_app_projects_page_tsx",
+      "target": "projects_page_projectspage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/projects/page.tsx",
+      "source_location": "L170",
+      "weight": 1.0,
+      "source": "src_app_projects_page_tsx",
+      "target": "projects_page_card",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/page.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "src_app_admin_page_tsx",
+      "target": "admin_page_adminpage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/projects/AdminProjectsList.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "src_app_admin_projects_adminprojectslist_tsx",
+      "target": "projects_adminprojectslist_adminprojectslist",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/projects/page.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "src_app_admin_projects_page_tsx",
+      "target": "src_app_admin_projects_adminprojectslist_tsx",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/projects/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_app_admin_projects_page_tsx",
+      "target": "src_lib_auth_ts",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/projects/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_app_admin_projects_page_tsx",
+      "target": "lib_auth_authoptions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/projects/page.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "src_app_admin_projects_page_tsx",
+      "target": "projects_page_prisma",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/projects/page.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "source": "src_app_admin_projects_page_tsx",
+      "target": "projects_page_adminprojectspage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/dashboard/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_app_admin_dashboard_page_tsx",
+      "target": "src_lib_auth_ts",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/dashboard/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_app_admin_dashboard_page_tsx",
+      "target": "lib_auth_authoptions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/dashboard/page.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "src_app_admin_dashboard_page_tsx",
+      "target": "src_components_adminquickops_tsx",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/dashboard/page.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "src_app_admin_dashboard_page_tsx",
+      "target": "dashboard_page_prisma",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/dashboard/page.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "source": "src_app_admin_dashboard_page_tsx",
+      "target": "dashboard_page_admindashboardpage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/dashboard/page.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "src_app_dashboard_page_tsx",
+      "target": "dashboard_page_prisma",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/dashboard/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_app_dashboard_page_tsx",
+      "target": "src_lib_auth_ts",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/dashboard/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_app_dashboard_page_tsx",
+      "target": "lib_auth_authoptions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/dashboard/page.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "src_app_dashboard_page_tsx",
+      "target": "src_components_personaltodo_tsx",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/dashboard/page.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "source": "src_app_dashboard_page_tsx",
+      "target": "dashboard_page_dashboardpage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/dashboard/page.tsx",
+      "source_location": "L225",
+      "weight": 1.0,
+      "source": "src_app_dashboard_page_tsx",
+      "target": "dashboard_page_projectcard",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/register/page.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "src_app_register_page_tsx",
+      "target": "register_page_registerform",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/register/page.tsx",
+      "source_location": "L141",
+      "weight": 1.0,
+      "source": "src_app_register_page_tsx",
+      "target": "register_page_registerpage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/forgot-password/page.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "src_app_forgot_password_page_tsx",
+      "target": "forgot_password_page_forgotpasswordpage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/users/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_app_users_page_tsx",
+      "target": "src_lib_auth_ts",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/users/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_app_users_page_tsx",
+      "target": "lib_auth_authoptions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/users/page.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "src_app_users_page_tsx",
+      "target": "src_app_users_usersclient_tsx",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/users/page.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "src_app_users_page_tsx",
+      "target": "users_page_prisma",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/users/page.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "source": "src_app_users_page_tsx",
+      "target": "users_page_userspage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/users/UsersClient.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "src_app_users_usersclient_tsx",
+      "target": "users_usersclient_user",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/users/UsersClient.tsx",
+      "source_location": "L14",
+      "weight": 1.0,
+      "source": "src_app_users_usersclient_tsx",
+      "target": "users_usersclient_roles",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/users/UsersClient.tsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "source": "src_app_users_usersclient_tsx",
+      "target": "users_usersclient_usersclient",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/users/UsersList.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "src_app_users_userslist_tsx",
+      "target": "users_userslist_userslist",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/chat/route.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "src_app_api_chat_route_ts",
+      "target": "src_lib_auth_ts",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/chat/route.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "src_app_api_chat_route_ts",
+      "target": "lib_auth_authoptions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/chat/route.ts",
+      "source_location": "L32",
+      "weight": 1.0,
+      "source": "src_app_api_chat_route_ts",
+      "target": "chat_route_post",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/auth/register/route.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "src_app_api_auth_register_route_ts",
+      "target": "register_route_prisma",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/auth/register/route.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "src_app_api_auth_register_route_ts",
+      "target": "register_route_post",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/auth/[...nextauth]/route.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_app_api_auth_nextauth_route_ts",
+      "target": "src_lib_auth_ts",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/auth/[...nextauth]/route.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_app_api_auth_nextauth_route_ts",
+      "target": "lib_auth_authoptions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/auth/[...nextauth]/route.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "src_app_api_auth_nextauth_route_ts",
+      "target": "nextauth_route_handler",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/auth/invitation/route.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "src_app_api_auth_invitation_route_ts",
+      "target": "invitation_route_prisma",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/auth/invitation/route.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "src_app_api_auth_invitation_route_ts",
+      "target": "invitation_route_get",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/projects/route.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_app_api_projects_route_ts",
+      "target": "src_lib_auth_ts",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/projects/route.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_app_api_projects_route_ts",
+      "target": "lib_auth_authoptions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/projects/route.ts",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "src_app_api_projects_route_ts",
+      "target": "projects_route_prisma",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/projects/route.ts",
+      "source_location": "L13",
+      "weight": 1.0,
+      "source": "src_app_api_projects_route_ts",
+      "target": "projects_route_get",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/projects/route.ts",
+      "source_location": "L34",
+      "weight": 1.0,
+      "source": "src_app_api_projects_route_ts",
+      "target": "projects_route_post",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/projects/route.ts",
+      "source_location": "L83",
+      "weight": 1.0,
+      "source": "src_app_api_projects_route_ts",
+      "target": "projects_route_delete",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/projects/route.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "src_app_api_admin_projects_route_ts",
+      "target": "projects_route_prisma",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/projects/route.ts",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "src_app_api_admin_projects_route_ts",
+      "target": "projects_route_get",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/projects/route.ts",
+      "source_location": "L34",
+      "weight": 1.0,
+      "source": "src_app_api_admin_projects_route_ts",
+      "target": "projects_route_post",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/projects/route.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_app_api_admin_projects_route_ts",
+      "target": "src_lib_auth_ts",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/projects/route.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_app_api_admin_projects_route_ts",
+      "target": "lib_auth_authoptions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/projects/[projectId]/logs/route.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "src_app_api_admin_projects_projectid_logs_route_ts",
+      "target": "src_lib_auth_ts",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/projects/[projectId]/logs/route.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "src_app_api_admin_projects_projectid_logs_route_ts",
+      "target": "lib_auth_authoptions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/projects/[projectId]/logs/route.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "src_app_api_admin_projects_projectid_logs_route_ts",
+      "target": "logs_route_prisma",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/projects/[projectId]/logs/route.ts",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "src_app_api_admin_projects_projectid_logs_route_ts",
+      "target": "logs_route_get",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/projects/share/route.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_app_api_admin_projects_share_route_ts",
+      "target": "src_lib_auth_ts",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/projects/share/route.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_app_api_admin_projects_share_route_ts",
+      "target": "lib_auth_authoptions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/projects/share/route.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "src_app_api_admin_projects_share_route_ts",
+      "target": "share_route_prisma",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/projects/share/route.ts",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "src_app_api_admin_projects_share_route_ts",
+      "target": "share_route_post",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/users/route.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_app_api_admin_users_route_ts",
+      "target": "src_lib_auth_ts",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/users/route.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_app_api_admin_users_route_ts",
+      "target": "lib_auth_authoptions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/users/route.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "src_app_api_admin_users_route_ts",
+      "target": "users_route_prisma",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/users/route.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "source": "src_app_api_admin_users_route_ts",
+      "target": "users_route_guard",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/users/route.ts",
+      "source_location": "L16",
+      "weight": 1.0,
+      "source": "src_app_api_admin_users_route_ts",
+      "target": "users_route_get",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/users/route.ts",
+      "source_location": "L27",
+      "weight": 1.0,
+      "source": "src_app_api_admin_users_route_ts",
+      "target": "users_route_post",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/users/route.ts",
+      "source_location": "L55",
+      "weight": 1.0,
+      "source": "src_app_api_admin_users_route_ts",
+      "target": "users_route_patch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/users/route.ts",
+      "source_location": "L74",
+      "weight": 1.0,
+      "source": "src_app_api_admin_users_route_ts",
+      "target": "users_route_delete",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/users/route.ts",
+      "source_location": "L18",
+      "weight": 1.0,
+      "source": "users_route_get",
+      "target": "users_route_guard",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/users/route.ts",
+      "source_location": "L29",
+      "weight": 1.0,
+      "source": "users_route_post",
+      "target": "users_route_guard",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/users/route.ts",
+      "source_location": "L57",
+      "weight": 1.0,
+      "source": "users_route_patch",
+      "target": "users_route_guard",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/users/route.ts",
+      "source_location": "L76",
+      "weight": 1.0,
+      "source": "users_route_delete",
+      "target": "users_route_guard",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/invitations/route.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "src_app_api_admin_invitations_route_ts",
+      "target": "src_lib_auth_ts",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/invitations/route.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "src_app_api_admin_invitations_route_ts",
+      "target": "lib_auth_authoptions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/invitations/route.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "src_app_api_admin_invitations_route_ts",
+      "target": "invitations_route_prisma",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/invitations/route.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "source": "src_app_api_admin_invitations_route_ts",
+      "target": "invitations_route_post",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/invitations/route.ts",
+      "source_location": "L49",
+      "weight": 1.0,
+      "source": "src_app_api_admin_invitations_route_ts",
+      "target": "invitations_route_get",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/vscode/open/route.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "src_app_api_vscode_open_route_ts",
+      "target": "src_lib_auth_ts",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/vscode/open/route.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "src_app_api_vscode_open_route_ts",
+      "target": "lib_auth_authoptions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/vscode/open/route.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "src_app_api_vscode_open_route_ts",
+      "target": "src_lib_vscode_manager_ts",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/vscode/open/route.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "src_app_api_vscode_open_route_ts",
+      "target": "lib_vscode_manager_vscodemanager",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/vscode/open/route.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "src_app_api_vscode_open_route_ts",
+      "target": "open_route_prisma",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/vscode/open/route.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "source": "src_app_api_vscode_open_route_ts",
+      "target": "open_route_get",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/skills/page.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "src_app_skills_page_tsx",
+      "target": "skills_page_categories",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/skills/page.tsx",
+      "source_location": "L15",
+      "weight": 1.0,
+      "source": "src_app_skills_page_tsx",
+      "target": "skills_page_skillspage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/login/page.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "src_app_login_page_tsx",
+      "target": "login_page_loginpage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ThemeSwitcher.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "src_components_themeswitcher_tsx",
+      "target": "components_themeswitcher_theme",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ThemeSwitcher.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "src_components_themeswitcher_tsx",
+      "target": "components_themeswitcher_themes",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ThemeSwitcher.tsx",
+      "source_location": "L13",
+      "weight": 1.0,
+      "source": "src_components_themeswitcher_tsx",
+      "target": "components_themeswitcher_themeswitcher",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Navbar.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "src_components_navbar_tsx",
+      "target": "src_components_themeswitcher_tsx",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Navbar.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "src_components_navbar_tsx",
+      "target": "components_navbar_navbar",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Providers.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "src_components_providers_tsx",
+      "target": "src_components_navbar_tsx",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/AIAssistant.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "src_components_aiassistant_tsx",
+      "target": "components_aiassistant_aiassistant",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Providers.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "src_components_providers_tsx",
+      "target": "src_components_aiassistant_tsx",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/AdminQuickOps.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "src_components_adminquickops_tsx",
+      "target": "components_adminquickops_ops",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/AdminQuickOps.tsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "source": "src_components_adminquickops_tsx",
+      "target": "components_adminquickops_adminquickops",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Providers.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "source": "src_components_providers_tsx",
+      "target": "components_providers_providers",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/PersonalTodo.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "src_components_personaltodo_tsx",
+      "target": "components_personaltodo_priority",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/PersonalTodo.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "src_components_personaltodo_tsx",
+      "target": "components_personaltodo_todoitem",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/PersonalTodo.tsx",
+      "source_location": "L15",
+      "weight": 1.0,
+      "source": "src_components_personaltodo_tsx",
+      "target": "components_personaltodo_priority_config",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/PersonalTodo.tsx",
+      "source_location": "L21",
+      "weight": 1.0,
+      "source": "src_components_personaltodo_tsx",
+      "target": "components_personaltodo_personaltodo",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/vscode-manager.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "src_lib_vscode_manager_ts",
+      "target": "lib_vscode_manager_vscodeinstance",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/vscode-manager.ts",
+      "source_location": "L69",
+      "weight": 1.0,
+      "source": "src_lib_vscode_manager_ts",
+      "target": "lib_vscode_manager_vscodemanager",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/vscode-manager.ts",
+      "source_location": "L16",
+      "weight": 1.0,
+      "source": "lib_vscode_manager_vscodemanager",
+      "target": "lib_vscode_manager_vscodemanager_constructor",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/vscode-manager.ts",
+      "source_location": "L18",
+      "weight": 1.0,
+      "source": "lib_vscode_manager_vscodemanager",
+      "target": "lib_vscode_manager_vscodemanager_getinstance",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/vscode-manager.ts",
+      "source_location": "L25",
+      "weight": 1.0,
+      "source": "lib_vscode_manager_vscodemanager",
+      "target": "lib_vscode_manager_vscodemanager_startinstance",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/vscode-manager.ts",
+      "source_location": "L56",
+      "weight": 1.0,
+      "source": "lib_vscode_manager_vscodemanager",
+      "target": "lib_vscode_manager_vscodemanager_stopinstance",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/vscode-manager.ts",
+      "source_location": "L64",
+      "weight": 1.0,
+      "source": "lib_vscode_manager_vscodemanager",
+      "target": "lib_vscode_manager_vscodemanager_getport",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/permissions.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "src_lib_permissions_ts",
+      "target": "lib_permissions_role",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/permissions.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "src_lib_permissions_ts",
+      "target": "lib_permissions_permissions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/permissions.ts",
+      "source_location": "L11",
+      "weight": 1.0,
+      "source": "src_lib_permissions_ts",
+      "target": "lib_permissions_canperform",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/permissions.test.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "src_lib_permissions_test_ts",
+      "target": "src_lib_permissions_ts",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/permissions.test.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "src_lib_permissions_test_ts",
+      "target": "lib_permissions_role",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/permissions.test.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "src_lib_permissions_test_ts",
+      "target": "lib_permissions_canperform",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/auth.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "src_lib_auth_ts",
+      "target": "lib_auth_prisma",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/auth.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "source": "src_lib_auth_ts",
+      "target": "lib_auth_authoptions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/mail.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "src_lib_mail_ts",
+      "target": "lib_mail_transporter",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/mail.ts",
+      "source_location": "L13",
+      "weight": 1.0,
+      "source": "src_lib_mail_ts",
+      "target": "lib_mail_sendinvitationemail",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/mail.ts",
+      "source_location": "L42",
+      "weight": 1.0,
+      "source": "src_lib_mail_ts",
+      "target": "lib_mail_sendpasswordresetemail",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "built_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/package.json",
+      "source": "gatekeeper_project",
+      "target": "gatekeeper_framework_nextjs16"
+    },
+    {
+      "relation": "uses_database",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/prisma/schema.prisma",
+      "source": "gatekeeper_project",
+      "target": "gatekeeper_database_postgresql"
+    },
+    {
+      "relation": "uses_orm",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/prisma/schema.prisma",
+      "source": "gatekeeper_project",
+      "target": "gatekeeper_orm_prisma"
+    },
+    {
+      "relation": "uses_authentication",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/lib/auth.ts",
+      "source": "gatekeeper_project",
+      "target": "gatekeeper_auth_nextauth"
+    },
+    {
+      "relation": "has_custom_server",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/server.ts",
+      "source": "gatekeeper_project",
+      "target": "gatekeeper_server_custom"
+    },
+    {
+      "relation": "implements_rbac",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/lib/auth.ts",
+      "source": "gatekeeper_project",
+      "target": "gatekeeper_rbac_system"
+    },
+    {
+      "relation": "has_design_system",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/globals.css",
+      "source": "gatekeeper_project",
+      "target": "gatekeeper_design_liquid_modern"
+    },
+    {
+      "relation": "manages_vscode_instances_via",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/lib/vscode-manager.ts",
+      "source": "gatekeeper_project",
+      "target": "gatekeeper_vscodemanager"
+    },
+    {
+      "relation": "integrates_ai_via",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/api/chat/route.ts",
+      "source": "gatekeeper_project",
+      "target": "gatekeeper_ai_ollama_proxy"
+    },
+    {
+      "relation": "describes_tech_stack_of",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/DOCUMENTATION.md",
+      "source": "gatekeeper_documentation",
+      "target": "gatekeeper_framework_nextjs16"
+    },
+    {
+      "relation": "warns_about_breaking_changes_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/AGENTS.md",
+      "source": "gatekeeper_agents_doc",
+      "target": "gatekeeper_framework_nextjs16"
+    },
+    {
+      "relation": "describes_tech_stack_of",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/DOCUMENTATION.md",
+      "source": "gatekeeper_documentation",
+      "target": "gatekeeper_database_postgresql"
+    },
+    {
+      "relation": "defines_model",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/prisma/schema.prisma",
+      "source": "gatekeeper_orm_prisma",
+      "target": "gatekeeper_model_user"
+    },
+    {
+      "relation": "defines_model",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/prisma/schema.prisma",
+      "source": "gatekeeper_orm_prisma",
+      "target": "gatekeeper_model_invitation"
+    },
+    {
+      "relation": "defines_model",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/prisma/schema.prisma",
+      "source": "gatekeeper_orm_prisma",
+      "target": "gatekeeper_model_project"
+    },
+    {
+      "relation": "defines_model",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/prisma/schema.prisma",
+      "source": "gatekeeper_orm_prisma",
+      "target": "gatekeeper_model_sharedproject"
+    },
+    {
+      "relation": "defines_model",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/prisma/schema.prisma",
+      "source": "gatekeeper_orm_prisma",
+      "target": "gatekeeper_model_instance"
+    },
+    {
+      "relation": "defines_model",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/prisma/schema.prisma",
+      "source": "gatekeeper_orm_prisma",
+      "target": "gatekeeper_model_usagelog"
+    },
+    {
+      "relation": "describes_tech_stack_of",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/DOCUMENTATION.md",
+      "source": "gatekeeper_documentation",
+      "target": "gatekeeper_orm_prisma"
+    },
+    {
+      "relation": "uses_provider",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/lib/auth.ts",
+      "source": "gatekeeper_auth_nextauth",
+      "target": "gatekeeper_auth_credentials"
+    },
+    {
+      "relation": "uses_session_strategy",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/lib/auth.ts",
+      "source": "gatekeeper_auth_nextauth",
+      "target": "gatekeeper_auth_jwt"
+    },
+    {
+      "relation": "describes_tech_stack_of",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/DOCUMENTATION.md",
+      "source": "gatekeeper_documentation",
+      "target": "gatekeeper_auth_nextauth"
+    },
+    {
+      "relation": "validates_session_via",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/server.ts",
+      "source": "gatekeeper_server_custom",
+      "target": "gatekeeper_auth_jwt"
+    },
+    {
+      "relation": "describes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/DOCUMENTATION.md",
+      "source": "gatekeeper_documentation",
+      "target": "gatekeeper_rbac_system"
+    },
+    {
+      "relation": "can_have_role",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/prisma/schema.prisma",
+      "source": "gatekeeper_model_user",
+      "target": "gatekeeper_role_admin"
+    },
+    {
+      "relation": "conditionally_shows_users_link_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/components/Navbar.tsx",
+      "source": "gatekeeper_component_navbar",
+      "target": "gatekeeper_role_admin"
+    },
+    {
+      "relation": "requires_role",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/users/page.tsx",
+      "source": "gatekeeper_page_users",
+      "target": "gatekeeper_role_admin"
+    },
+    {
+      "relation": "requires_role",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/api/admin/users/route.ts",
+      "source": "gatekeeper_api_admin_users",
+      "target": "gatekeeper_role_admin"
+    },
+    {
+      "relation": "grants_full_access_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/lib/permissions.ts",
+      "source": "gatekeeper_permissions_lib",
+      "target": "gatekeeper_role_admin"
+    },
+    {
+      "relation": "can_have_role",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/prisma/schema.prisma",
+      "source": "gatekeeper_model_user",
+      "target": "gatekeeper_role_qa"
+    },
+    {
+      "relation": "grants_view_logs_access_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/lib/permissions.ts",
+      "source": "gatekeeper_permissions_lib",
+      "target": "gatekeeper_role_qa"
+    },
+    {
+      "relation": "can_have_role",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/prisma/schema.prisma",
+      "source": "gatekeeper_model_user",
+      "target": "gatekeeper_role_deployer"
+    },
+    {
+      "relation": "grants_create_project_access_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/lib/permissions.ts",
+      "source": "gatekeeper_permissions_lib",
+      "target": "gatekeeper_role_deployer"
+    },
+    {
+      "relation": "can_have_role",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/prisma/schema.prisma",
+      "source": "gatekeeper_model_user",
+      "target": "gatekeeper_role_user"
+    },
+    {
+      "relation": "owns",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/prisma/schema.prisma",
+      "source": "gatekeeper_model_user",
+      "target": "gatekeeper_model_project"
+    },
+    {
+      "relation": "has_logs",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/prisma/schema.prisma",
+      "source": "gatekeeper_model_user",
+      "target": "gatekeeper_model_usagelog"
+    },
+    {
+      "relation": "creates",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/prisma/schema.prisma",
+      "source": "gatekeeper_model_user",
+      "target": "gatekeeper_model_invitation"
+    },
+    {
+      "relation": "crd_operations_on",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/api/admin/users/route.ts",
+      "source": "gatekeeper_api_admin_users",
+      "target": "gatekeeper_model_user"
+    },
+    {
+      "relation": "seeds",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/prisma/seed.ts",
+      "source": "gatekeeper_seed_users",
+      "target": "gatekeeper_model_user"
+    },
+    {
+      "relation": "sends_invitation_emails_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/lib/mail.ts",
+      "source": "gatekeeper_mail_service",
+      "target": "gatekeeper_model_user"
+    },
+    {
+      "relation": "manages",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/api/admin/invitations/route.ts",
+      "source": "gatekeeper_api_admin_invitations",
+      "target": "gatekeeper_model_invitation"
+    },
+    {
+      "relation": "validates",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/api/auth/invitation/route.ts",
+      "source": "gatekeeper_api_invitation",
+      "target": "gatekeeper_model_invitation"
+    },
+    {
+      "relation": "has_instances",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/prisma/schema.prisma",
+      "source": "gatekeeper_model_project",
+      "target": "gatekeeper_model_instance"
+    },
+    {
+      "relation": "shared_via",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/prisma/schema.prisma",
+      "source": "gatekeeper_model_project",
+      "target": "gatekeeper_model_sharedproject"
+    },
+    {
+      "relation": "has_usage_logs",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/prisma/schema.prisma",
+      "source": "gatekeeper_model_project",
+      "target": "gatekeeper_model_usagelog"
+    },
+    {
+      "relation": "crud_operations_on",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/api/projects/route.ts",
+      "source": "gatekeeper_api_projects",
+      "target": "gatekeeper_model_project"
+    },
+    {
+      "relation": "creates_initial_projects_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/prisma/seed.ts",
+      "source": "gatekeeper_seed_users",
+      "target": "gatekeeper_model_project"
+    },
+    {
+      "relation": "creates_or_updates",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/api/vscode/open/route.ts",
+      "source": "gatekeeper_api_vscode_open",
+      "target": "gatekeeper_model_instance"
+    },
+    {
+      "relation": "queries",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/admin/dashboard/page.tsx",
+      "source": "gatekeeper_page_admin_dashboard",
+      "target": "gatekeeper_model_usagelog"
+    },
+    {
+      "relation": "writes_audit_logs_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/api/projects/route.ts",
+      "source": "gatekeeper_api_projects",
+      "target": "gatekeeper_model_usagelog"
+    },
+    {
+      "relation": "writes_audit_logs_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/api/vscode/open/route.ts",
+      "source": "gatekeeper_api_vscode_open",
+      "target": "gatekeeper_model_usagelog"
+    },
+    {
+      "relation": "proxies_to_vscode_instances",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/server.ts",
+      "source": "gatekeeper_server_custom",
+      "target": "gatekeeper_proxy_http"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/server.ts",
+      "source": "gatekeeper_server_custom",
+      "target": "gatekeeper_proxy_websocket"
+    },
+    {
+      "relation": "provides_ports_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/server.ts",
+      "source": "gatekeeper_vscodemanager",
+      "target": "gatekeeper_proxy_http"
+    },
+    {
+      "relation": "spawns",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/lib/vscode-manager.ts",
+      "source": "gatekeeper_vscodemanager",
+      "target": "gatekeeper_vscode_spawner"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/api/vscode/open/route.ts",
+      "source": "gatekeeper_api_vscode_open",
+      "target": "gatekeeper_vscodemanager"
+    },
+    {
+      "relation": "tests",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/tests/industrial.spec.ts",
+      "source": "gatekeeper_test_industrial",
+      "target": "gatekeeper_page_login"
+    },
+    {
+      "relation": "depicts",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/login_error.png",
+      "source": "gatekeeper_screenshot_login_error",
+      "target": "gatekeeper_page_login"
+    },
+    {
+      "relation": "depicts",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/login_fixed.png",
+      "source": "gatekeeper_screenshot_login_fixed",
+      "target": "gatekeeper_page_login"
+    },
+    {
+      "relation": "depicts",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/login_forensic.png",
+      "source": "gatekeeper_screenshot_login_forensic",
+      "target": "gatekeeper_page_login"
+    },
+    {
+      "relation": "depicts",
+      "confidence": "INFERRED",
+      "confidence_score": 0.9,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/test-results/visual-now/01-login.png",
+      "source": "gatekeeper_screenshot_visual_login",
+      "target": "gatekeeper_page_login"
+    },
+    {
+      "relation": "links_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/components/Navbar.tsx",
+      "source": "gatekeeper_component_navbar",
+      "target": "gatekeeper_page_dashboard"
+    },
+    {
+      "relation": "renders",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/dashboard/page.tsx",
+      "source": "gatekeeper_page_dashboard",
+      "target": "gatekeeper_component_personaltodo"
+    },
+    {
+      "relation": "links_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/dashboard/page.tsx",
+      "source": "gatekeeper_page_dashboard",
+      "target": "gatekeeper_api_vscode_open"
+    },
+    {
+      "relation": "depicts",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/logged-in.png",
+      "source": "gatekeeper_screenshot_logged_in",
+      "target": "gatekeeper_page_dashboard"
+    },
+    {
+      "relation": "depicts",
+      "confidence": "INFERRED",
+      "confidence_score": 0.9,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/test-results/visual-now/02-dashboard.png",
+      "source": "gatekeeper_screenshot_visual_dashboard",
+      "target": "gatekeeper_page_dashboard"
+    },
+    {
+      "relation": "enhanced",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/CHANGELOG.md",
+      "source": "gatekeeper_changelog_v2",
+      "target": "gatekeeper_page_dashboard"
+    },
+    {
+      "relation": "links_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/components/Navbar.tsx",
+      "source": "gatekeeper_component_navbar",
+      "target": "gatekeeper_page_projects"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/projects/page.tsx",
+      "source": "gatekeeper_page_projects",
+      "target": "gatekeeper_api_projects"
+    },
+    {
+      "relation": "links_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/projects/page.tsx",
+      "source": "gatekeeper_page_projects",
+      "target": "gatekeeper_api_vscode_open"
+    },
+    {
+      "relation": "depicts",
+      "confidence": "INFERRED",
+      "confidence_score": 0.9,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/test-results/visual-now/04-projects.png",
+      "source": "gatekeeper_screenshot_visual_projects",
+      "target": "gatekeeper_page_projects"
+    },
+    {
+      "relation": "enhanced",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/CHANGELOG.md",
+      "source": "gatekeeper_changelog_v2",
+      "target": "gatekeeper_page_projects"
+    },
+    {
+      "relation": "links_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/components/Navbar.tsx",
+      "source": "gatekeeper_component_navbar",
+      "target": "gatekeeper_page_activity"
+    },
+    {
+      "relation": "introduced",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/CHANGELOG.md",
+      "source": "gatekeeper_changelog_v2",
+      "target": "gatekeeper_page_activity"
+    },
+    {
+      "relation": "links_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/components/Navbar.tsx",
+      "source": "gatekeeper_component_navbar",
+      "target": "gatekeeper_page_ailab"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/ai-lab/page.tsx",
+      "source": "gatekeeper_page_ailab",
+      "target": "gatekeeper_api_chat"
+    },
+    {
+      "relation": "supports_model",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/ai-lab/page.tsx",
+      "source": "gatekeeper_page_ailab",
+      "target": "gatekeeper_ai_model_deepseek"
+    },
+    {
+      "relation": "supports_model",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/ai-lab/page.tsx",
+      "source": "gatekeeper_page_ailab",
+      "target": "gatekeeper_ai_model_llama"
+    },
+    {
+      "relation": "supports_model",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/ai-lab/page.tsx",
+      "source": "gatekeeper_page_ailab",
+      "target": "gatekeeper_ai_model_mistral"
+    },
+    {
+      "relation": "supports_model",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/ai-lab/page.tsx",
+      "source": "gatekeeper_page_ailab",
+      "target": "gatekeeper_ai_model_codellama"
+    },
+    {
+      "relation": "introduced",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/CHANGELOG.md",
+      "source": "gatekeeper_changelog_v2",
+      "target": "gatekeeper_page_ailab"
+    },
+    {
+      "relation": "renders",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/admin/dashboard/page.tsx",
+      "source": "gatekeeper_page_admin_dashboard",
+      "target": "gatekeeper_component_adminquickops"
+    },
+    {
+      "relation": "tests",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/tests/industrial.spec.ts",
+      "source": "gatekeeper_test_industrial",
+      "target": "gatekeeper_page_admin_dashboard"
+    },
+    {
+      "relation": "depicts",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/admin_dashboard_audit.png",
+      "source": "gatekeeper_screenshot_admin_dashboard_audit",
+      "target": "gatekeeper_page_admin_dashboard"
+    },
+    {
+      "relation": "depicts",
+      "confidence": "INFERRED",
+      "confidence_score": 0.9,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/test-results/visual-now/03-admin.png",
+      "source": "gatekeeper_screenshot_visual_admin",
+      "target": "gatekeeper_page_admin_dashboard"
+    },
+    {
+      "relation": "tests",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/tests/industrial.spec.ts",
+      "source": "gatekeeper_test_industrial",
+      "target": "gatekeeper_page_admin_projects"
+    },
+    {
+      "relation": "links_to_if_admin",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/components/Navbar.tsx",
+      "source": "gatekeeper_component_navbar",
+      "target": "gatekeeper_page_users"
+    },
+    {
+      "relation": "renders",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/users/page.tsx",
+      "source": "gatekeeper_page_users",
+      "target": "gatekeeper_component_usersclient"
+    },
+    {
+      "relation": "depicts",
+      "confidence": "INFERRED",
+      "confidence_score": 0.9,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/test-results/visual-now/05-users.png",
+      "source": "gatekeeper_screenshot_visual_users",
+      "target": "gatekeeper_page_users"
+    },
+    {
+      "relation": "introduced",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/CHANGELOG.md",
+      "source": "gatekeeper_changelog_v2",
+      "target": "gatekeeper_page_users"
+    },
+    {
+      "relation": "proxies_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/app/api/chat/route.ts",
+      "source": "gatekeeper_api_chat",
+      "target": "gatekeeper_ai_ollama_proxy"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/components/AIAssistant.tsx",
+      "source": "gatekeeper_component_aiassistant",
+      "target": "gatekeeper_api_chat"
+    },
+    {
+      "relation": "renders",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/components/Providers.tsx",
+      "source": "gatekeeper_component_providers",
+      "target": "gatekeeper_component_navbar"
+    },
+    {
+      "relation": "renders",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/components/Navbar.tsx",
+      "source": "gatekeeper_component_navbar",
+      "target": "gatekeeper_component_themeswitcher"
+    },
+    {
+      "relation": "introduced_unified_navbar",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/CHANGELOG.md",
+      "source": "gatekeeper_changelog_v2",
+      "target": "gatekeeper_component_navbar"
+    },
+    {
+      "relation": "renders",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/components/Providers.tsx",
+      "source": "gatekeeper_component_providers",
+      "target": "gatekeeper_component_aiassistant"
+    },
+    {
+      "relation": "provides",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/components/Providers.tsx",
+      "source": "gatekeeper_component_providers",
+      "target": "gatekeeper_themecontext"
+    },
+    {
+      "relation": "triggers_via_custom_event",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/components/AdminQuickOps.tsx",
+      "source": "gatekeeper_component_adminquickops",
+      "target": "gatekeeper_component_aiassistant"
+    },
+    {
+      "relation": "tests",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/tests/industrial.spec.ts",
+      "source": "gatekeeper_test_industrial",
+      "target": "gatekeeper_component_aiassistant"
+    },
+    {
+      "relation": "supports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/context/ThemeContext.tsx",
+      "source": "gatekeeper_themecontext",
+      "target": "gatekeeper_theme_dark"
+    },
+    {
+      "relation": "supports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/context/ThemeContext.tsx",
+      "source": "gatekeeper_themecontext",
+      "target": "gatekeeper_theme_intermediate"
+    },
+    {
+      "relation": "supports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/src/context/ThemeContext.tsx",
+      "source": "gatekeeper_themecontext",
+      "target": "gatekeeper_theme_light"
+    },
+    {
+      "relation": "tests_theme_switching",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/tests/industrial.spec.ts",
+      "source": "gatekeeper_test_industrial",
+      "target": "gatekeeper_themecontext"
+    },
+    {
+      "relation": "consolidated_design_tokens",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/CHANGELOG.md",
+      "source": "gatekeeper_changelog_v2",
+      "target": "gatekeeper_design_liquid_modern"
+    },
+    {
+      "relation": "describes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/DOCUMENTATION.md",
+      "source": "gatekeeper_documentation",
+      "target": "gatekeeper_design_liquid_modern"
+    },
+    {
+      "relation": "describes_audit_suite",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/DOCUMENTATION.md",
+      "source": "gatekeeper_documentation",
+      "target": "gatekeeper_test_industrial"
+    },
+    {
+      "relation": "describes_version",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/Users/jorgesaymar/Desktop/open-vscode-server/gatekeeper/CHANGELOG.md",
+      "source": "gatekeeper_changelog",
+      "target": "gatekeeper_changelog_v2"
+    }
+  ],
+  "hyperedges": [],
+  "built_at_commit": "bae534f837f8e65bd4b7ec5a773c380a1fc79b94"
+}

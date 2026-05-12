@@ -1,34 +1,32 @@
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
 import { redirect } from "next/navigation";
-import { PrismaClient } from "@prisma/client";
-import UsersList from "./UsersList";
+import { prisma } from "@/lib/prisma";
+import UsersClient from "./UsersClient";
 
-const prisma = new PrismaClient();
+type User = {
+  id: string;
+  name: string | null;
+  email: string;
+  role: string;
+  createdAt: string;
+  _count: { projects: number; logs: number };
+};
 
 export default async function UsersPage() {
   const session = await getServerSession(authOptions);
+  if (!session) redirect("/login");
+  if (session.user.role !== "admin") redirect("/dashboard");
 
-  if (!session || (session.user as any).role !== "admin") {
-    redirect("/dashboard");
-  }
-
-  const users = await prisma.user.findMany({
-    orderBy: { createdAt: "desc" },
+  const users = (await prisma.user.findMany({
+    orderBy: { createdAt: "asc" },
     include: {
-      invitationsSent: true,
-    }
-  });
+      _count: { select: { projects: true, logs: true } },
+    },
+  })).map(u => ({
+    ...u,
+    createdAt: u.createdAt.toISOString(),
+  }));
 
-  const invitations = await prisma.invitation.findMany({
-    orderBy: { createdAt: "desc" },
-  });
-
-  return (
-    <div className="min-h-screen bg-[#020617] p-8 lg:p-12">
-      <div className="max-w-7xl mx-auto">
-        <UsersList initialUsers={users} initialInvitations={invitations} />
-      </div>
-    </div>
-  );
+  return <UsersClient initialUsers={users as User[]} />;
 }

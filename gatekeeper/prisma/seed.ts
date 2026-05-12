@@ -1,33 +1,69 @@
-const { PrismaClient } = require('@prisma/client');
-const bcrypt = require('bcryptjs');
+import { PrismaClient } from '@prisma/client';
+import bcrypt from 'bcryptjs';
+import path from 'path';
+import * as fs from 'fs';
 
 const prisma = new PrismaClient();
+const LABS_BASE = process.env.LABS_BASE_PATH || path.join(process.cwd(), '..', 'workspaces');
 
 async function main() {
-  const adminEmail = 'admin@vscode-lab.com';
   const hashedPassword = await bcrypt.hash(process.env.ADMIN_PASSWORD || 'admin123', 10);
-  
-  const admin = await prisma.user.upsert({
-    where: { email: adminEmail },
-    update: {
-      password: hashedPassword,
-    },
-    create: {
-      email: adminEmail,
-      name: 'Main Admin',
-      password: hashedPassword,
-      role: 'admin',
-    },
-  });
 
-  console.log(`✅ Admin user created/updated: ${admin.email}`);
+  const users = [
+    { email: 'admin@vscode-lab.com', name: 'Elite Admin', role: 'admin' as const },
+    { email: 'validator@vscode-lab.com', name: 'QA Specialist', role: 'qa' as const },
+    { email: 'shipyard@vscode-lab.com', name: 'Release Master', role: 'deployer' as const },
+    { email: 'coder@vscode-lab.com', name: 'Senior Dev', role: 'user' as const },
+  ];
+
+  for (const u of users) {
+    const user = await prisma.user.upsert({
+      where: { email: u.email },
+      update: { password: hashedPassword, role: u.role },
+      create: { email: u.email, name: u.name, password: hashedPassword, role: u.role },
+    });
+    console.log(`User: ${user.email} (${user.role})`);
+
+    const userDir = path.join(LABS_BASE, user.email.split('@')[0]);
+    fs.mkdirSync(userDir, { recursive: true });
+
+    // Check if user already has a project; avoid duplicates
+    const existing = await prisma.project.findFirst({
+      where: { userId: user.id, name: `Lab-${u.role}-Core` },
+    });
+
+    if (!existing) {
+      const projectDir = path.join(userDir, 'core');
+      fs.mkdirSync(projectDir, { recursive: true });
+
+      await prisma.project.create({
+        data: {
+          name: `Lab-${u.role}-Core`,
+          path: projectDir,
+          userId: user.id,
+          status: 'active',
+        },
+      });
+      console.log(`  Project: Lab-${u.role}-Core -> ${projectDir}`);
+    } else {
+      const oldPath = existing.path;
+      const newPath = path.join(userDir, 'core');
+      if (oldPath !== newPath) {
+        await prisma.project.update({
+          where: { id: existing.id },
+          data: { path: newPath },
+        });
+        console.log(`  Project path updated: ${oldPath} -> ${newPath}`);
+      }
+      fs.mkdirSync(newPath, { recursive: true });
+    }
+  }
+
+  console.log('\nSeed complete.');
+  await prisma.$disconnect();
 }
 
-main()
-  .catch((e) => {
-    console.error(e);
-    process.exit(1);
-  })
-  .finally(async () => {
-    await prisma.$disconnect();
-  });
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

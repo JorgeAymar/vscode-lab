@@ -46,9 +46,9 @@ export default function UsersList({ initialUsers, initialInvitations }: { initia
 
   const stats = [
     { label: "Total Users", value: users.length },
-    { label: "Admins", value: users.filter(u => u.role === "admin").length },
-    { label: "Pending Invites", value: invitations.filter(i => !i.usedAt).length },
-    { label: "Active Sessions", value: users.length }, // Placeholder
+    { label: "Engineers", value: users.filter(u => u.role === "user").length },
+    { label: "QA / Ops", value: users.filter(u => u.role === "qa" || u.role === "deployer").length },
+    { label: "Pending", value: invitations.filter(i => !i.usedAt).length },
   ];
 
   return (
@@ -109,6 +109,8 @@ export default function UsersList({ initialUsers, initialInvitations }: { initia
                   className="w-full h-12 px-4 bg-slate-900 border border-slate-800 rounded-xl text-white outline-none focus:border-blue-500/50"
                 >
                   <option value="user">Developer (User)</option>
+                  <option value="qa">QA Engineer</option>
+                  <option value="deployer">Release Deployer</option>
                   <option value="admin">Administrator</option>
                 </select>
               </div>
@@ -159,7 +161,12 @@ export default function UsersList({ initialUsers, initialInvitations }: { initia
                       </div>
                     </td>
                     <td className="px-8 py-6">
-                      <span className={`px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-widest ${user.role === 'admin' ? 'bg-indigo-500/10 text-indigo-400' : 'bg-slate-800 text-slate-400'}`}>
+                      <span className={`px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-[0.2em] ${
+                        user.role === 'admin' ? 'bg-indigo-500/10 text-indigo-400 border border-indigo-500/20' : 
+                        user.role === 'qa' ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' :
+                        user.role === 'deployer' ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20' :
+                        'bg-slate-800 text-slate-400 border border-white/5'
+                      }`}>
                         {user.role}
                       </span>
                     </td>
