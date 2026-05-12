@@ -3,7 +3,7 @@ import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { ensureDir } from "@/lib/workspace";
-import { vscodeManager } from "@/lib/vscode-manager";
+import { openWorkspace } from "@/lib/workspace-runner";
 
 async function recordOpen(req: NextRequest, projectId: string) {
   const session = await getServerSession(authOptions);
@@ -75,10 +75,13 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const port = await vscodeManager.startInstance(result.project.id, result.project.path);
-    await persistInstance(result.project.id, port);
+    const session = await getServerSession(authOptions);
+    const target = await openWorkspace(session!.user.id, result.project.id, result.project.path);
+    if (target.kind === "local") {
+      await persistInstance(result.project.id, target.port);
+    }
     const url = `/instance/${result.project.id}/`;
-    return NextResponse.json({ url, port });
+    return NextResponse.json({ url, mode: target.kind });
   } catch (err) {
     const msg = err instanceof Error ? err.message : "Failed to start VS Code";
     console.error("Start VS Code error:", err);
@@ -101,8 +104,11 @@ export async function GET(req: NextRequest) {
   }
 
   try {
-    const port = await vscodeManager.startInstance(result.project.id, result.project.path);
-    await persistInstance(result.project.id, port);
+    const session = await getServerSession(authOptions);
+    const target = await openWorkspace(session!.user.id, result.project.id, result.project.path);
+    if (target.kind === "local") {
+      await persistInstance(result.project.id, target.port);
+    }
     return NextResponse.redirect(new URL(`/instance/${result.project.id}/`, req.url));
   } catch (err) {
     const msg = err instanceof Error ? err.message : "Failed to start VS Code";

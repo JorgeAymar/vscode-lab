@@ -9,6 +9,7 @@ const httpProxy = require('http-proxy');
 const { getToken } = require('next-auth/jwt');
 const { PrismaClient } = require('@prisma/client');
 const { vscodeManager } = require('./src/lib/vscode-manager');
+const { resolveProxyTarget } = require('./src/lib/workspace-runner');
 
 console.log(
   '[boot] NEXTAUTH_SECRET present:',
@@ -130,34 +131,40 @@ app.prepare().then(() => {
         return res.end('Forbidden: You do not have access to this project');
       }
 
-      // 3. Resolve port. Prefer the local manager (when both code paths share
-      //    the singleton). Fall back to the DB (Instance row), which Next.js
-      //    writes after starting the process — required because Next.js routes
-      //    and the custom server run in separate module graphs.
-      let targetPort = vscodeManager.getPort(projectId);
-      if (!targetPort) {
-        const row = await prisma.instance.findFirst({
-          where: { projectId },
-          orderBy: { lastActive: 'desc' },
-        });
-        targetPort = row?.port;
-      }
-      // Auto-reap dead Instance rows: if the recorded port is no longer
-      // accepting connections, the row is stale (process crashed or dev
-      // server restarted). Clear it so the next /api/vscode/open spawns fresh.
-      if (targetPort && !(await portAlive(targetPort))) {
-        console.warn(`[instance proxy] port ${targetPort} is dead, reaping Instance for project ${projectId}`);
-        await prisma.instance.deleteMany({ where: { projectId } });
-        targetPort = undefined;
-      }
-      if (!targetPort) {
+      // 3. Resolve where to proxy. The workspace-runner picks the right backend
+      //    (local code-server process vs Coder OSS workspace) based on
+      //    CODE_SERVER_MODE.
+      const proxyTarget = await resolveProxyTarget(projectId);
+      if (!proxyTarget) {
         res.statusCode = 404;
         return res.end('Instance not running. Please start it from the dashboard.');
       }
 
-      const target = `http://127.0.0.1:${targetPort}`;
-      req.url = req.url.replace(/^\/instance\/[^\/]+/, '');
-      if (req.url === '') req.url = '/';
+      let target: string;
+      if (proxyTarget.kind === 'local') {
+        // Local: auto-reap dead Instance rows whose code-server died.
+        if (!(await portAlive(proxyTarget.port))) {
+          console.warn(`[instance proxy] port ${proxyTarget.port} is dead, reaping Instance for project ${projectId}`);
+          await prisma.instance.deleteMany({ where: { projectId } });
+          res.statusCode = 404;
+          return res.end('Instance not running. Please start it from the dashboard.');
+        }
+        target = `http://127.0.0.1:${proxyTarget.port}`;
+        req.url = req.url.replace(/^\/instance\/[^\/]+/, '');
+        if (req.url === '') req.url = '/';
+      } else {
+        // Coder: rewrite to /@<owner>/<workspace>/apps/code-server/* and add
+        // the service token cookie so Coder authorises the request.
+        const coderUrl = (process.env.CODER_URL || 'http://127.0.0.1:7080').replace(/\/$/, '');
+        const coderToken = process.env.CODER_SESSION_TOKEN || '';
+        target = coderUrl;
+        const rest = req.url.replace(/^\/instance\/[^\/]+/, '') || '/';
+        req.url = `/@${proxyTarget.ownerUsername}/${proxyTarget.workspaceName}/apps/code-server${rest === '/' ? '/' : rest}`;
+        const incomingCookie = req.headers.cookie || '';
+        req.headers.cookie = incomingCookie
+          ? `${incomingCookie}; coder_session_token=${coderToken}`
+          : `coder_session_token=${coderToken}`;
+      }
 
       // IMPORTANT: do NOT inject `?folder=` server-side here. code-server's
       // client-side JS reads `window.location.search` in the BROWSER to pick
@@ -211,19 +218,24 @@ app.prepare().then(() => {
         return;
       }
 
-      let targetPort = vscodeManager.getPort(projectId);
-      if (!targetPort) {
-        const row = await prisma.instance.findFirst({
-          where: { projectId },
-          orderBy: { lastActive: 'desc' },
-        });
-        targetPort = row?.port;
-      }
-      if (targetPort) {
-        req.url = req.url.replace(/^\/instance\/[^\/]+/, '');
-        proxy.ws(req, socket, head, { target: `http://127.0.0.1:${targetPort}` });
-      } else {
+      const proxyTarget = await resolveProxyTarget(projectId);
+      if (!proxyTarget) {
         socket.destroy();
+        return;
+      }
+      if (proxyTarget.kind === 'local') {
+        req.url = req.url.replace(/^\/instance\/[^\/]+/, '');
+        proxy.ws(req, socket, head, { target: `http://127.0.0.1:${proxyTarget.port}` });
+      } else {
+        const coderUrl = (process.env.CODER_URL || 'http://127.0.0.1:7080').replace(/\/$/, '');
+        const coderToken = process.env.CODER_SESSION_TOKEN || '';
+        const rest = req.url.replace(/^\/instance\/[^\/]+/, '') || '/';
+        req.url = `/@${proxyTarget.ownerUsername}/${proxyTarget.workspaceName}/apps/code-server${rest === '/' ? '/' : rest}`;
+        const incomingCookie = req.headers.cookie || '';
+        req.headers.cookie = incomingCookie
+          ? `${incomingCookie}; coder_session_token=${coderToken}`
+          : `coder_session_token=${coderToken}`;
+        proxy.ws(req, socket, head, { target: coderUrl });
       }
     }
   });
