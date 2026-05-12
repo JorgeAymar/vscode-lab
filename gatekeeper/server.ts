@@ -1,3 +1,7 @@
+// Load .env *before* anything else so process.env is populated when modules
+// (incl. Prisma, next-auth) initialize.
+require('dotenv').config();
+
 const { createServer } = require('http');
 const { parse } = require('url');
 const next = require('next');
@@ -6,16 +10,86 @@ const { getToken } = require('next-auth/jwt');
 const { PrismaClient } = require('@prisma/client');
 const { vscodeManager } = require('./src/lib/vscode-manager');
 
+console.log(
+  '[boot] NEXTAUTH_SECRET present:',
+  !!process.env.NEXTAUTH_SECRET,
+  'len:',
+  (process.env.NEXTAUTH_SECRET || '').length,
+);
+
 const dev = process.env.NODE_ENV !== 'production';
 const app = next({ dev });
 const handle = app.getRequestHandler();
 const proxy = httpProxy.createProxyServer({});
+
+// When code-server emits a redirect, re-anchor the Location under our
+// /instance/<id>/ mount so the browser stays inside the proxy. We DO keep
+// the `?folder=<absolute-path>` query because code-server's client-side JS
+// reads it from window.location.search to determine which workspace to open;
+// stripping it would leave the editor on a "No Folder Opened" Welcome page.
+proxy.on('proxyRes', (proxyRes: any, req: any) => {
+  const loc = proxyRes.headers['location'];
+  if (!loc || typeof loc !== 'string') return;
+  const instanceId = req.__instanceProjectId as string | undefined;
+  if (!instanceId) return;
+  try {
+    const u = new URL(loc, 'http://placeholder.local');
+    let newPath = u.pathname;
+    if (newPath.startsWith('/')) {
+      newPath = `/instance/${instanceId}${newPath === '/' ? '/' : newPath}`;
+    }
+    const qs = u.searchParams.toString();
+    proxyRes.headers['location'] = qs ? `${newPath}?${qs}` : newPath;
+  } catch {
+    // ignore malformed Location values
+  }
+});
 
 const globalForPrisma = globalThis;
 const prisma = globalForPrisma.__prisma || new PrismaClient();
 if (dev) globalForPrisma.__prisma = prisma;
 
 const PORT = process.env.PORT || 3000;
+
+// Fast (~50 ms) TCP probe: returns true if something is listening on the port.
+// Used to reap stale Instance rows whose code-server process died.
+const net = require('net');
+function portAlive(port: number, timeoutMs = 200): Promise<boolean> {
+  return new Promise((resolve) => {
+    const socket = new net.Socket();
+    let done = false;
+    const finish = (alive: boolean) => {
+      if (done) return;
+      done = true;
+      try { socket.destroy(); } catch { /* noop */ }
+      resolve(alive);
+    };
+    socket.setTimeout(timeoutMs);
+    socket.once('connect', () => finish(true));
+    socket.once('timeout', () => finish(false));
+    socket.once('error', () => finish(false));
+    socket.connect(port, '127.0.0.1');
+  });
+}
+
+// Validate a session by forwarding the request's cookies to the app's own
+// /api/auth/session endpoint. Returns the user (with id/role) on success.
+async function validateSession(req: any): Promise<{ id: string; role: string } | null> {
+  try {
+    const cookie = req.headers.cookie || '';
+    if (!cookie) return null;
+    const r = await fetch(`http://127.0.0.1:${PORT}/api/auth/session`, {
+      headers: { cookie },
+    });
+    if (!r.ok) return null;
+    const data = await r.json();
+    if (!data || !data.user || !data.user.id) return null;
+    return { id: data.user.id, role: data.user.role || 'user' };
+  } catch (err) {
+    console.error('[validateSession] error:', err);
+    return null;
+  }
+}
 
 app.prepare().then(() => {
   const server = createServer(async (req, res) => {
@@ -26,11 +100,19 @@ app.prepare().then(() => {
     const instanceMatch = pathname?.match(/^\/instance\/([^\/]+)/);
     if (instanceMatch) {
       const projectId = instanceMatch[1];
-      
-      // 1. Get Session Token
-      const token = await getToken({ req, secret: process.env.NEXTAUTH_SECRET });
-      
-      if (!token) {
+
+      // 1. Validate session by calling the app's own /api/auth/session
+      //    endpoint. This reuses the working getServerSession path and avoids
+      //    next-auth/jwt cookie-decoding edge cases in raw-http context.
+      const sessionUser = await validateSession(req);
+
+      if (!sessionUser) {
+        const cookieHeader = req.headers.cookie || '(none)';
+        console.error(
+          '[instance proxy] no session.',
+          'cookies:',
+          cookieHeader.replace(/=[^;]+/g, '=<redacted>'),
+        );
         res.statusCode = 401;
         return res.end('Unauthorized: Please login first');
       }
@@ -39,17 +121,35 @@ app.prepare().then(() => {
       const project = await prisma.project.findFirst({
         where: {
           id: projectId,
-          userId: token.id
-        }
+          userId: sessionUser.id,
+        },
       });
 
-      if (!project && token.role !== 'admin') {
+      if (!project && sessionUser.role !== 'admin') {
         res.statusCode = 403;
         return res.end('Forbidden: You do not have access to this project');
       }
 
-      // 3. Get actual port from manager
-      const targetPort = vscodeManager.getPort(projectId);
+      // 3. Resolve port. Prefer the local manager (when both code paths share
+      //    the singleton). Fall back to the DB (Instance row), which Next.js
+      //    writes after starting the process — required because Next.js routes
+      //    and the custom server run in separate module graphs.
+      let targetPort = vscodeManager.getPort(projectId);
+      if (!targetPort) {
+        const row = await prisma.instance.findFirst({
+          where: { projectId },
+          orderBy: { lastActive: 'desc' },
+        });
+        targetPort = row?.port;
+      }
+      // Auto-reap dead Instance rows: if the recorded port is no longer
+      // accepting connections, the row is stale (process crashed or dev
+      // server restarted). Clear it so the next /api/vscode/open spawns fresh.
+      if (targetPort && !(await portAlive(targetPort))) {
+        console.warn(`[instance proxy] port ${targetPort} is dead, reaping Instance for project ${projectId}`);
+        await prisma.instance.deleteMany({ where: { projectId } });
+        targetPort = undefined;
+      }
       if (!targetPort) {
         res.statusCode = 404;
         return res.end('Instance not running. Please start it from the dashboard.');
@@ -58,6 +158,22 @@ app.prepare().then(() => {
       const target = `http://127.0.0.1:${targetPort}`;
       req.url = req.url.replace(/^\/instance\/[^\/]+/, '');
       if (req.url === '') req.url = '/';
+
+      // IMPORTANT: do NOT inject `?folder=` server-side here. code-server's
+      // client-side JS reads `window.location.search` in the BROWSER to pick
+      // the workspace. If we forward a request that already has `?folder=` set,
+      // code-server returns 200 directly — the browser never sees a 302 and
+      // the URL bar stays without the folder param, leaving the editor at the
+      // "No Folder Opened" Welcome page.
+      //
+      // Instead, let code-server emit its native 302 → /?folder=<configured>
+      // The `proxyRes` hook (above) re-anchors that Location under our
+      // /instance/<id>/ mount so the browser ends up at
+      //   /instance/<id>/?folder=<abs-path>
+      // and the JS picks up the workspace correctly.
+
+      // Tag the req so the proxyRes Location rewriter knows the original mount.
+      (req as any).__instanceProjectId = projectId;
 
       proxy.web(req, res, { target }, (err) => {
         console.error('Proxy error:', err);
@@ -75,27 +191,34 @@ app.prepare().then(() => {
     const parsedUrl = parse(req.url, true);
     const { pathname } = parsedUrl;
     const instanceMatch = pathname?.match(/^\/instance\/([^\/]+)/);
-    
+
     if (instanceMatch) {
       const projectId = instanceMatch[1];
-      const token = await getToken({ req, secret: process.env.NEXTAUTH_SECRET });
+      const sessionUser = await validateSession(req);
 
-      if (!token) {
+      if (!sessionUser) {
         socket.destroy();
         return;
       }
 
       // Validation check (same as web proxy)
       const project = await prisma.project.findFirst({
-        where: { id: projectId, userId: token.id }
+        where: { id: projectId, userId: sessionUser.id },
       });
 
-      if (!project && token.role !== 'admin') {
+      if (!project && sessionUser.role !== 'admin') {
         socket.destroy();
         return;
       }
 
-      const targetPort = vscodeManager.getPort(projectId);
+      let targetPort = vscodeManager.getPort(projectId);
+      if (!targetPort) {
+        const row = await prisma.instance.findFirst({
+          where: { projectId },
+          orderBy: { lastActive: 'desc' },
+        });
+        targetPort = row?.port;
+      }
       if (targetPort) {
         req.url = req.url.replace(/^\/instance\/[^\/]+/, '');
         proxy.ws(req, socket, head, { target: `http://127.0.0.1:${targetPort}` });

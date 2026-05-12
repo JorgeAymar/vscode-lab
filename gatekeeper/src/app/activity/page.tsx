@@ -1,244 +1,507 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useSession } from "next-auth/react";
-import { 
-  Activity, 
-  Monitor, 
-  PlusCircle, 
-  Trash2, 
-  Share2, 
-  Zap, 
-  Key, 
+import { redirect } from "next/navigation";
+import UserMenu from "@/components/UserMenu";
+import {
   Search,
-  RefreshCw,
-  Clock,
-  ChevronRight,
-  Database,
-  ShieldCheck,
-  LayoutDashboard
+  Bell,
+  Settings,
+  Download,
+  Rocket,
+  Bot,
+  PlusCircle,
+  GitCommit,
+  ChevronDown,
+  AlertCircle,
+  Folder,
+  Filter,
 } from "lucide-react";
 
-const ACTION_ICON: Record<string, any> = {
-  OPEN_VSCODE: Monitor,
-  CREATE_PROJECT: PlusCircle,
-  DELETE_PROJECT: Trash2,
-  SHARE_PROJECT: Share2,
-  INITIAL_BOOT: Zap,
-  LOGIN: Key,
-};
-
 type LogItem = {
-  id: string; 
-  action: string; 
-  details?: string | null;
-  createdAt: string; 
+  id: string;
+  action: string;
+  details: string | null;
+  createdAt: string;
   project?: { name: string } | null;
 };
 
-export default function ActivityPage() {
-  const { data: session } = useSession();
-  const [groups, setGroups] = useState<Record<string, LogItem[]>>({});
-  const [loading, setLoading] = useState(true);
-  const [loadingMore, setLoadingMore] = useState(false);
-  const [cursor, setCursor] = useState<string | null>(null);
-  const [hasMore, setHasMore] = useState(false);
-  const [total, setTotal] = useState(0);
+type EventMeta = {
+  title: string;
+  badge: string;
+  badgeTone: "success" | "info" | "neutral" | "danger";
+  icon: typeof Rocket;
+  iconTone: "success" | "info" | "neutral" | "danger";
+};
 
-  const groupByDate = useCallback((items: LogItem[]) => {
-    const g: Record<string, LogItem[]> = {};
-    for (const log of items) {
-      const day = new Date(log.createdAt).toLocaleDateString("en-US", {
-        weekday: "long", year: "numeric", month: "long", day: "numeric",
-      });
-      if (!g[day]) g[day] = [];
-      g[day].push(log);
+const ACTION_META: Record<string, EventMeta> = {
+  OPEN_PROJECT: {
+    title: "Proyecto Abierto",
+    badge: "Éxito",
+    badgeTone: "success",
+    icon: Rocket,
+    iconTone: "success",
+  },
+  CREATE_PROJECT: {
+    title: "Proyecto Creado",
+    badge: "Verificado",
+    badgeTone: "info",
+    icon: PlusCircle,
+    iconTone: "info",
+  },
+  CREATE_USER: {
+    title: "Usuario Creado",
+    badge: "Sistema",
+    badgeTone: "info",
+    icon: PlusCircle,
+    iconTone: "info",
+  },
+  UPDATE_USER: {
+    title: "Usuario Actualizado",
+    badge: "Completado",
+    badgeTone: "info",
+    icon: Bot,
+    iconTone: "info",
+  },
+  DELETE_USER: {
+    title: "Usuario Eliminado",
+    badge: "Acción",
+    badgeTone: "danger",
+    icon: AlertCircle,
+    iconTone: "danger",
+  },
+};
+
+function metaFor(action: string): EventMeta {
+  return (
+    ACTION_META[action] || {
+      title: action,
+      badge: "Evento",
+      badgeTone: "neutral",
+      icon: GitCommit,
+      iconTone: "neutral",
     }
-    return g;
-  }, []);
+  );
+}
 
-  const fetchLogs = useCallback(async (cursorVal?: string) => {
-    try {
-      const params = new URLSearchParams({ take: "50" });
-      if (cursorVal) params.set("cursor", cursorVal);
+const BADGE_STYLES: Record<EventMeta["badgeTone"], string> = {
+  success: "bg-emerald-50 text-emerald-700 border-emerald-100",
+  info: "bg-[#e0e7ff] text-[#4338ca] border-[#c7d2fe]",
+  neutral: "bg-slate-100 text-slate-600 border-slate-200",
+  danger: "bg-red-50 text-red-700 border-red-100",
+};
 
-      const res = await fetch(`/api/activity?${params}`);
-      const data = await res.json();
+const ICON_STYLES: Record<EventMeta["iconTone"], string> = {
+  success: "bg-emerald-50 text-emerald-600 border-emerald-100",
+  info: "bg-[#e0e7ff] text-[#2563eb] border-[#c7d2fe]",
+  neutral: "bg-slate-100 text-slate-500 border-slate-200",
+  danger: "bg-red-50 text-red-600 border-red-100",
+};
 
-      if (!cursorVal) {
-        setGroups(groupByDate(data.items));
-        setTotal(data.items.length);
-      } else {
-        setGroups(prev => {
-          const merged = groupByDate(data.items);
-          const combined = { ...prev };
-          for (const [day, items] of Object.entries(merged)) {
-            combined[day] = [...(combined[day] || []), ...items];
-          }
-          return combined;
-        });
-        setTotal(prev => prev + data.items.length);
+function relativeTime(iso: string): string {
+  const then = new Date(iso).getTime();
+  if (Number.isNaN(then)) return "—";
+  const diff = Math.max(0, Date.now() - then);
+  const m = Math.floor(diff / 60_000);
+  if (m < 1) return "Justo ahora";
+  if (m < 60) return `Hace ${m} min`;
+  const h = Math.floor(m / 60);
+  if (h < 24) return `Hace ${h} ${h === 1 ? "hora" : "horas"}`;
+  const d = Math.floor(h / 24);
+  if (d === 1) return "Ayer";
+  return `Hace ${d} días`;
+}
+
+export default function ActivityPage() {
+  const { status } = useSession();
+  const [items, setItems] = useState<LogItem[]>([]);
+  const [hasMore, setHasMore] = useState(false);
+  const [cursor, setCursor] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [search, setSearch] = useState("");
+  const [eventFilter, setEventFilter] = useState<string>("all");
+  const [projectFilter, setProjectFilter] = useState<string>("all");
+
+  useEffect(() => {
+    if (status === "unauthenticated") redirect("/login");
+  }, [status]);
+
+  useEffect(() => {
+    if (status !== "authenticated") return;
+    (async () => {
+      setLoading(true);
+      try {
+        const res = await fetch("/api/activity?take=50");
+        const data = await res.json();
+        setItems(data.items || []);
+        setHasMore(data.hasMore || false);
+        setCursor(data.nextCursor || null);
+      } finally {
+        setLoading(false);
       }
+    })();
+  }, [status]);
 
-      setCursor(data.nextCursor);
-      setHasMore(data.hasMore);
-    } catch (error) {
-      console.error("Failed to fetch logs", error);
+  async function loadMore() {
+    if (!cursor || loading) return;
+    setLoading(true);
+    try {
+      const res = await fetch(`/api/activity?take=50&cursor=${cursor}`);
+      const data = await res.json();
+      setItems((prev) => [...prev, ...(data.items || [])]);
+      setHasMore(data.hasMore || false);
+      setCursor(data.nextCursor || null);
     } finally {
       setLoading(false);
-      setLoadingMore(false);
     }
-  }, [groupByDate]);
+  }
 
-  useEffect(() => { fetchLogs(); }, [fetchLogs]);
+  const filtered = useMemo(() => {
+    const q = search.toLowerCase();
+    return items.filter((it) => {
+      if (eventFilter !== "all" && it.action !== eventFilter) return false;
+      if (
+        projectFilter !== "all" &&
+        (it.project?.name || "") !== projectFilter
+      )
+        return false;
+      if (!q) return true;
+      return (
+        (it.details || "").toLowerCase().includes(q) ||
+        (it.project?.name || "").toLowerCase().includes(q) ||
+        it.action.toLowerCase().includes(q)
+      );
+    });
+  }, [items, search, eventFilter, projectFilter]);
 
-  const loadMore = () => {
-    setLoadingMore(true);
-    fetchLogs(cursor!);
-  };
+  const stats = useMemo(() => {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const deploysToday = items.filter(
+      (i) => i.action === "OPEN_PROJECT" && new Date(i.createdAt) >= today,
+    ).length;
+    const last7 = new Date();
+    last7.setDate(last7.getDate() - 7);
+    const agentRuns = items.filter(
+      (i) => i.action === "OPEN_PROJECT" && new Date(i.createdAt) >= last7,
+    ).length;
+    const errors = items.filter((i) =>
+      /error|fail|denied/i.test(i.action + (i.details || "")),
+    ).length;
+    return { deploysToday, agentRuns, errors };
+  }, [items]);
 
-  const count = Object.values(groups).flat().length;
+  const eventTypes = useMemo(
+    () => Array.from(new Set(items.map((i) => i.action))),
+    [items],
+  );
+  const projectNames = useMemo(
+    () =>
+      Array.from(
+        new Set(
+          items.map((i) => i.project?.name).filter(Boolean) as string[],
+        ),
+      ),
+    [items],
+  );
+
+  function exportCsv() {
+    const header = "id,action,details,project,createdAt\n";
+    const rows = filtered
+      .map((it) => {
+        const escape = (s: string) => `"${s.replace(/"/g, '""')}"`;
+        return [
+          it.id,
+          it.action,
+          escape(it.details || ""),
+          it.project?.name || "",
+          it.createdAt,
+        ].join(",");
+      })
+      .join("\n");
+    const blob = new Blob([header + rows], { type: "text/csv" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `activity-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
 
   return (
-    <div className="p-10 space-y-12 animate-in fade-in duration-700">
-      {/* Header Section */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
-        <div>
-          <div className="flex items-center gap-2 mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-pulse" />
-            <p className="text-[10px] font-black uppercase tracking-[0.3em] text-indigo-600">Live Telemetry Feed</p>
-          </div>
-          <h1 className="text-4xl font-black tracking-tightest uppercase text-slate-900 italic">System Registry</h1>
-          <p className="text-sm mt-2 font-medium text-slate-500">
-            Real-time infrastructure signaling and event auditing for all global clusters.
-          </p>
+    <div className="min-h-screen bg-[#f4f5fb]">
+      {/* Top bar */}
+      <header className="h-[64px] px-8 flex items-center justify-between bg-[#f4f5fb] gap-4">
+        <div className="relative w-[420px]">
+          <Search
+            className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+            size={18}
+          />
+          <input
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Buscar actividades, proyectos..."
+            className="w-full h-10 pl-11 pr-4 bg-white border border-slate-200 rounded-lg text-[14px] text-slate-700 outline-none focus:ring-2 focus:ring-[#2563eb]/20 focus:border-[#2563eb] transition-all"
+          />
         </div>
-        
-        <div className="flex items-center gap-4">
-          <div className="flex items-center gap-3 px-5 py-3 bg-white border border-slate-200 rounded-2xl shadow-sm">
-            <Database size={16} className="text-slate-400" />
-            <span className="text-[11px] font-bold text-slate-600 uppercase tracking-widest">Total Signals: {total}</span>
-          </div>
-          <button 
-            onClick={() => { setLoading(true); fetchLogs(); }}
-            className="w-12 h-12 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-slate-400 hover:text-indigo-600 hover:border-indigo-200 transition-all shadow-sm active:scale-95"
-          >
-            <RefreshCw size={18} className={loading ? "animate-spin" : ""} />
+        <div className="flex items-center gap-1">
+          <button className="w-9 h-9 rounded-lg text-slate-500 hover:bg-white hover:text-slate-900 transition-all flex items-center justify-center">
+            <Bell size={18} />
           </button>
-        </div>
-      </div>
-
-      {/* Main Content */}
-      <div className="space-y-12">
-        {loading ? (
-          <div className="space-y-10">
-            {[1, 2].map(i => (
-              <div key={i} className="space-y-6">
-                <div className="h-4 w-48 rounded bg-slate-200 animate-pulse" />
-                <div className="space-y-3">
-                  <div className="h-24 w-full rounded-3xl bg-slate-100 animate-pulse" />
-                  <div className="h-24 w-full rounded-3xl bg-slate-100 animate-pulse" />
-                </div>
-              </div>
-            ))}
+          <button className="w-9 h-9 rounded-lg text-slate-500 hover:bg-white hover:text-slate-900 transition-all flex items-center justify-center">
+            <Settings size={18} />
+          </button>
+          <div className="ml-2">
+            <UserMenu />
           </div>
-        ) : count === 0 ? (
-          <div className="bg-white border border-slate-200 rounded-[48px] p-24 text-center shadow-sm">
-            <div className="w-20 h-20 rounded-[28px] bg-slate-50 border border-slate-100 flex items-center justify-center mx-auto mb-8">
-              <Search size={32} className="text-slate-300" />
-            </div>
-            <h3 className="text-xl font-black text-slate-900 uppercase tracking-tightest italic mb-3">No Signals Detected</h3>
-            <p className="text-sm font-medium text-slate-500 max-w-xs mx-auto leading-relaxed">
-              The telemetry monitor is operational, but the system registry is currently empty.
+        </div>
+      </header>
+
+      <main className="px-8 pb-12 pt-2">
+        {/* Title row */}
+        <div className="flex items-start justify-between gap-6 mb-6">
+          <div>
+            <h1 className="text-[30px] font-bold text-slate-900 tracking-tight leading-tight">
+              Registro de Actividad
+            </h1>
+            <p className="text-[14px] text-slate-500 mt-1.5">
+              Monitorea y audita todos los eventos del sistema y acciones de los usuarios.
             </p>
           </div>
-        ) : (
-          <div className="space-y-20">
-            {Object.entries(groups).map(([day, entries]) => (
-              <section key={day}>
-                {/* Date Header */}
-                <div className="flex items-center gap-6 mb-10">
-                  <div className="flex items-center gap-3 px-5 py-2.5 bg-indigo-50 border border-indigo-100 rounded-xl">
-                    <Clock size={14} className="text-indigo-500" />
-                    <h2 className="text-[11px] font-black uppercase tracking-[0.2em] text-indigo-600">
-                      {day}
-                    </h2>
-                  </div>
-                  <div className="h-px flex-1 bg-slate-200" />
-                </div>
+          <button
+            onClick={exportCsv}
+            className="h-10 px-5 bg-white border border-slate-200 rounded-lg text-[13px] font-semibold text-slate-700 hover:bg-slate-50 transition-all flex items-center gap-2 shadow-sm"
+          >
+            <Download size={16} />
+            Exportar CSV
+          </button>
+        </div>
 
-                {/* Log Entries */}
-                <div className="space-y-4">
-                  {entries.map(log => {
-                    const Icon = ACTION_ICON[log.action] || Activity;
-                    return (
-                      <div key={log.id} 
-                        className="group relative flex items-center gap-8 p-6 bg-white border border-slate-200 rounded-[32px] hover:border-indigo-300 hover:shadow-xl hover:shadow-indigo-500/5 transition-all duration-500"
-                      >
-                        {/* Action Icon */}
-                        <div className="w-16 h-16 rounded-2xl flex items-center justify-center bg-slate-50 border border-slate-100 shadow-inner group-hover:bg-indigo-50 group-hover:border-indigo-100 transition-all duration-500">
-                          <Icon size={24} className="text-slate-400 group-hover:text-indigo-500 transition-colors" />
-                        </div>
+        {/* Stats cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-6">
+          <StatCard
+            label="Despliegues Hoy"
+            value={stats.deploysToday}
+            delta="+12%"
+            icon={Rocket}
+          />
+          <StatCard
+            label="Agentes Ejecutados"
+            value={stats.agentRuns}
+            sublabel="últimos 7 días"
+            icon={Bot}
+          />
+          <StatCard
+            label="Errores de Sistema"
+            value={stats.errors}
+            delta="-5%"
+            icon={AlertCircle}
+            iconTone="danger"
+          />
+        </div>
 
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-4 mb-2">
-                            <span className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 group-hover:text-indigo-600 transition-colors">
-                              {log.action.replace(/_/g, ' ')}
-                            </span>
-                            <div className="w-1.5 h-1.5 rounded-full bg-slate-200 group-hover:bg-indigo-200 transition-colors" />
-                            <time className="text-[11px] font-mono font-bold text-slate-400 group-hover:text-slate-600 transition-colors">
-                              {new Date(log.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}
-                            </time>
-                          </div>
-                          
-                          <p className="text-[15px] font-bold text-slate-700 leading-tight mb-4 group-hover:text-slate-900 transition-colors">
-                            {log.details || log.action}
-                          </p>
-
-                          {log.project && (
-                            <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-xl bg-slate-50 border border-slate-100 text-[10px] font-black uppercase tracking-widest text-slate-500 group-hover:bg-indigo-50 group-hover:border-indigo-100 group-hover:text-indigo-600 transition-all">
-                              <LayoutDashboard size={12} />
-                              <span className="opacity-40 font-bold">Context:</span> {log.project.name}
-                            </div>
-                          )}
-                        </div>
-
-                        {/* Status Badge */}
-                        <div className="hidden md:flex flex-col items-end gap-3 flex-shrink-0">
-                          <div className="flex items-center gap-2.5 px-4 py-2 rounded-full bg-emerald-50 border border-emerald-100 shadow-sm">
-                            <ShieldCheck size={14} className="text-emerald-500" />
-                            <span className="text-[10px] font-black text-emerald-600 uppercase tracking-[0.1em]">Signal Verified</span>
-                          </div>
-                          <ChevronRight size={18} className="text-slate-200 group-hover:translate-x-1 group-hover:text-indigo-400 transition-all" />
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </section>
-            ))}
-
-            {hasMore && (
-              <div className="flex justify-center pt-8 pb-20">
-                <button
-                  onClick={loadMore}
-                  disabled={loadingMore}
-                  className="px-12 py-5 rounded-[24px] bg-slate-900 text-white text-[11px] font-black uppercase tracking-[0.3em] flex items-center gap-4 hover:bg-slate-800 active:scale-95 transition-all shadow-xl shadow-slate-900/10"
-                >
-                  {loadingMore ? (
-                    <>
-                      <RefreshCw size={18} className="animate-spin" />
-                      Syncing Registry...
-                    </>
-                  ) : (
-                    "Fetch Additional Signals"
-                  )}
-                </button>
-              </div>
-            )}
+        {/* Filter row */}
+        <div className="bg-white border border-slate-200 rounded-2xl p-4 mb-6 shadow-sm flex items-center justify-between flex-wrap gap-3">
+          <div className="flex items-center gap-3">
+            <FilterDropdown
+              icon={Filter}
+              label={
+                eventFilter === "all"
+                  ? "Todos los eventos"
+                  : metaFor(eventFilter).title
+              }
+              options={[
+                { value: "all", label: "Todos los eventos" },
+                ...eventTypes.map((t) => ({
+                  value: t,
+                  label: metaFor(t).title,
+                })),
+              ]}
+              onSelect={setEventFilter}
+            />
+            <FilterDropdown
+              icon={Folder}
+              label={
+                projectFilter === "all" ? "Todos los proyectos" : projectFilter
+              }
+              options={[
+                { value: "all", label: "Todos los proyectos" },
+                ...projectNames.map((n) => ({ value: n, label: n })),
+              ]}
+              onSelect={setProjectFilter}
+            />
           </div>
-        )}
+          <span className="text-[13px] text-slate-500">
+            Mostrando últimos {filtered.length} eventos
+          </span>
+        </div>
+
+        {/* Timeline */}
+        <div className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+          {loading && items.length === 0 ? (
+            <div className="p-12 text-center text-slate-400 text-[13px]">
+              Cargando…
+            </div>
+          ) : filtered.length === 0 ? (
+            <div className="p-12 text-center text-slate-400 text-[13px]">
+              No hay eventos para mostrar.
+            </div>
+          ) : (
+            <div className="relative p-6">
+              <div className="absolute left-[39px] top-10 bottom-10 w-px bg-slate-100" />
+              <div className="space-y-6">
+                {filtered.map((it) => (
+                  <EventRow key={it.id} item={it} />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {hasMore && (
+            <button
+              onClick={loadMore}
+              disabled={loading}
+              className="w-full py-4 border-t border-slate-100 text-[13px] font-semibold text-[#2563eb] hover:bg-[#f4f5fb] transition-colors disabled:opacity-50"
+            >
+              {loading ? "Cargando…" : "Cargar más actividades"}
+            </button>
+          )}
+        </div>
+      </main>
+    </div>
+  );
+}
+
+function StatCard({
+  label,
+  value,
+  sublabel,
+  delta,
+  icon: Icon,
+  iconTone = "info",
+}: {
+  label: string;
+  value: number | string;
+  sublabel?: string;
+  delta?: string;
+  icon: typeof Rocket;
+  iconTone?: "info" | "danger";
+}) {
+  const iconClass =
+    iconTone === "danger"
+      ? "bg-red-50 text-red-600"
+      : "bg-[#e0e7ff] text-[#2563eb]";
+  return (
+    <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex items-start gap-4">
+      <div
+        className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${iconClass}`}
+      >
+        <Icon size={18} />
       </div>
+      <div className="flex-1 min-w-0">
+        <p className="text-[13px] font-semibold text-slate-700 mb-1">{label}</p>
+        <div className="flex items-baseline gap-2">
+          <span className="text-[28px] font-bold text-slate-900 leading-none">
+            {value}
+          </span>
+          {delta && (
+            <span className="text-[12px] font-semibold text-emerald-600">
+              {delta}
+            </span>
+          )}
+          {sublabel && (
+            <span className="text-[12px] text-slate-500">{sublabel}</span>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function FilterDropdown({
+  icon: Icon,
+  label,
+  options,
+  onSelect,
+}: {
+  icon: typeof Filter;
+  label: string;
+  options: { value: string; label: string }[];
+  onSelect: (v: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="relative">
+      <button
+        onClick={() => setOpen((v) => !v)}
+        className="h-9 px-3 bg-[#f4f5fb] hover:bg-slate-100 rounded-lg text-[13px] font-medium text-slate-700 transition-all flex items-center gap-2"
+      >
+        <Icon size={14} className="text-slate-400" />
+        <span className="truncate max-w-[180px]">{label}</span>
+        <ChevronDown size={14} className="text-slate-400" />
+      </button>
+      {open && (
+        <>
+          <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} />
+          <div className="absolute left-0 mt-1 w-[240px] max-h-[300px] overflow-y-auto bg-white border border-slate-200 rounded-lg shadow-lg z-20 p-1">
+            {options.map((o) => (
+              <button
+                key={o.value}
+                onClick={() => {
+                  onSelect(o.value);
+                  setOpen(false);
+                }}
+                className="w-full text-left px-3 py-2 rounded-md text-[13px] text-slate-700 hover:bg-slate-50"
+              >
+                {o.label}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+function EventRow({ item }: { item: LogItem }) {
+  const meta = metaFor(item.action);
+  const Icon = meta.icon;
+  return (
+    <div className="relative flex items-start gap-4 pl-2">
+      <div
+        className={`relative z-10 w-14 h-14 rounded-full flex items-center justify-center border-2 ${ICON_STYLES[meta.iconTone]} bg-white`}
+      >
+        <Icon size={20} />
+      </div>
+      <div className="flex-1 min-w-0 pt-1">
+        <div className="flex items-center gap-2 mb-1.5">
+          <h3 className="text-[15px] font-bold text-slate-900">{meta.title}</h3>
+          <span
+            className={`inline-flex items-center px-2.5 py-0.5 rounded-full border text-[11px] font-semibold ${BADGE_STYLES[meta.badgeTone]}`}
+          >
+            {meta.badge}
+          </span>
+        </div>
+        {item.details && (
+          <p className="text-[13px] text-slate-600 mb-2 leading-relaxed">
+            {item.details}
+          </p>
+        )}
+        <div className="flex items-center gap-4 text-[12px] text-slate-400 font-mono">
+          {item.project?.name && (
+            <span className="flex items-center gap-1.5">
+              <Folder size={12} /> {item.project.name}
+            </span>
+          )}
+          <span className="flex items-center gap-1.5">
+            <GitCommit size={12} /> {item.id.slice(0, 7)}
+          </span>
+        </div>
+      </div>
+      <span className="text-[12px] text-slate-400 shrink-0 pt-1 whitespace-nowrap">
+        {relativeTime(item.createdAt)}
+      </span>
     </div>
   );
 }

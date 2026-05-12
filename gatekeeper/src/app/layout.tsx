@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
@@ -7,8 +7,22 @@ import Sidebar from "@/components/Sidebar";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "VSCode Lab | Technical Luxury Platform",
-  description: "Stitch-Certified industrial development environment with AI assistance.",
+  title: "VSCode Lab | Soft Professional IDE",
+  description: "Multi-user workspaces, AI chat, and integrated skills.",
+  manifest: "/manifest.webmanifest",
+  applicationName: "VSCode Lab",
+  appleWebApp: {
+    capable: true,
+    title: "VSCode Lab",
+    statusBarStyle: "default",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#2563eb" },
+    { media: "(prefers-color-scheme: dark)", color: "#1d4ed8" },
+  ],
 };
 
 export default function RootLayout({

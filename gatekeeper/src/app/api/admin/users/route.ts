@@ -4,9 +4,10 @@ import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 
-async function guard(req: Request) {
+async function guard(_req: Request) {
   const session = await getServerSession(authOptions);
-  if (!session || (session.user as any)?.role !== "ADMIN")
+  const role = (session?.user as { role?: string } | undefined)?.role || "";
+  if (!session || role.toLowerCase() !== "admin")
     throw new Error("Unauthorized");
   return session;
 }
@@ -31,7 +32,7 @@ export async function POST(req: Request) {
     const hashed = await bcrypt.hash(password, 10);
     const user = await prisma.user.create({
       data: { name, email, password: hashed, role: role || "USER" },
-      select: { id: true, name: true, email: true, role: true, createdAt: true, _count: { select: { projects: true, usageLogs: true } } },
+      select: { id: true, name: true, email: true, role: true, createdAt: true, _count: { select: { projects: true, logs: true } } },
     });
 
     await prisma.usageLog.create({
@@ -53,16 +54,30 @@ export async function POST(req: Request) {
 export async function PATCH(req: Request) {
   try {
     const session = await guard(req);
-    const { userId, role } = await req.json();
-    const user = await prisma.user.update({ where: { id: userId }, data: { role } });
+    const { userId, name, role, language } = await req.json();
+
+    const data: Record<string, string> = {};
+    if (typeof name === "string") data.name = name.trim().slice(0, 80);
+    if (typeof role === "string") data.role = role;
+    if (typeof language === "string") data.language = language;
+
+    if (Object.keys(data).length === 0) {
+      return NextResponse.json({ error: "No fields to update" }, { status: 400 });
+    }
+
+    const user = await prisma.user.update({
+      where: { id: userId },
+      data,
+      select: { id: true, name: true, email: true, role: true, language: true },
+    });
     await prisma.usageLog.create({
       data: {
         userId: session.user.id,
-        action: "UPDATE_USER_ROLE",
-        details: `Changed ${user.email} role to ${role}`,
+        action: "UPDATE_USER",
+        details: `Updated ${user.email}: ${Object.keys(data).join(", ")}`,
       },
     });
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({ ok: true, user });
   } catch (err: any) {
     if (err.message === "Unauthorized") return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     return NextResponse.json({ error: err.message }, { status: 500 });

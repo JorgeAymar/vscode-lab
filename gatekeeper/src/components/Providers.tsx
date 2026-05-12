@@ -2,6 +2,7 @@
 
 import { SessionProvider } from "next-auth/react";
 import { ThemeProvider } from "@/context/ThemeContext";
+import { LanguageProvider } from "@/context/LanguageContext";
 import AIAssistant from "./AIAssistant";
 import { usePathname } from "next/navigation";
 
@@ -12,12 +13,14 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
   return (
     <SessionProvider>
-      <ThemeProvider>
-        <main id="main-content" className="h-full">
-          {children}
-        </main>
-        {!isAuthPage && !isAILabPage && <AIAssistant />}
-      </ThemeProvider>
+      <LanguageProvider>
+        <ThemeProvider>
+          <main id="main-content" className="h-full">
+            {children}
+          </main>
+          {!isAuthPage && !isAILabPage && <AIAssistant />}
+        </ThemeProvider>
+      </LanguageProvider>
     </SessionProvider>
   );
 }
