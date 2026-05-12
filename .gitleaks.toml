@@ -1,0 +1,61 @@
+# gitleaks config — block commits that contain plaintext secrets.
+# Run on demand:   gitleaks detect --config .gitleaks.toml --no-banner
+# Pre-commit hook (recommended): see gatekeeper/RUNBOOK.md §11.
+
+title = "VSCode Lab secret rules"
+
+[extend]
+useDefault = true   # inherit the broad upstream ruleset (AWS, GCP, Slack, etc.)
+
+# ─── Project-specific rules ────────────────────────────────────────────────
+
+[[rules]]
+id = "vscode-lab-coder-session-token"
+description = "Coder OSS service token (CODER_SESSION_TOKEN)"
+regex = '''CODER_SESSION_TOKEN\s*=\s*["']?[A-Za-z0-9_-]{20,}["']?'''
+tags = ["coder", "service-token"]
+
+[[rules]]
+id = "vscode-lab-ollama-key"
+description = "Ollama bearer key with VSCode Lab format"
+regex = '''OLLAMA_API_KEY\s*=\s*["']?[a-f0-9]{32,}["']?'''
+tags = ["ollama"]
+
+[[rules]]
+id = "vscode-lab-nextauth-secret"
+description = "NextAuth signing secret"
+regex = '''NEXTAUTH_SECRET\s*=\s*["']?[A-Za-z0-9+/=_-]{20,}["']?'''
+tags = ["nextauth"]
+
+[[rules]]
+id = "vscode-lab-default-admin-password"
+description = "Original placeholder admin password (must never reappear)"
+regex = '''ADMIN_PASSWORD\s*=\s*["']?admin123["']?'''
+tags = ["regression", "blocked-placeholder"]
+
+[[rules]]
+id = "vscode-lab-default-nextauth-secret"
+description = "Original placeholder NextAuth secret (must never reappear)"
+regex = '''antigravity_super_secret_key_change_me'''
+tags = ["regression", "blocked-placeholder"]
+
+# ─── Allowlist ─────────────────────────────────────────────────────────────
+
+[allowlist]
+description = "Permitted matches"
+paths = [
+  '''(?i)\.env\.example$''',     # documentation file with empty value scaffolding
+  '''(?i)\.gitleaks\.toml$''',   # this file itself (regex patterns can resemble secrets)
+  '''(?i)/node_modules/''',
+  '''(?i)/\.next/''',
+  '''(?i)/playwright-report/''',
+  '''(?i)/test-results/''',
+  '''(?i)/coder/bin/''',          # Coder binary, not source
+  '''(?i)\.lock$''',
+  '''(?i)package-lock\.json$''',
+]
+regexes = [
+  '''<INSERT_TOKEN_HERE>''',
+  '''your-token-here''',
+  '''CHANGEME''',
+]

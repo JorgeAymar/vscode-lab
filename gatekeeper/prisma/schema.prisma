@@ -16,7 +16,10 @@ model User {
   language        String          @default("en")
   // Reference to the corresponding Coder user when CODE_SERVER_MODE=coder.
   // Null for users that have not yet opened any workspace via Coder.
-  coderUserId     String?
+  // @unique enforces 1:1 — prevents two gatekeeper users from sharing a
+  // Coder identity (which would let either of them impersonate the other
+  // inside Coder).
+  coderUserId     String?         @unique
   createdAt       DateTime        @default(now())
   updatedAt       DateTime        @updatedAt
   invitationsSent Invitation[]    @relation("InvitedBy")
@@ -69,7 +72,8 @@ model Project {
   status      String          @default("stopped")
   // Reference to the Coder workspace that materialises this project when
   // CODE_SERVER_MODE=coder. Null until the user first opens the workspace.
-  coderWorkspaceId String?
+  // @unique prevents two Project rows aliasing the same workspace.
+  coderWorkspaceId String?        @unique
   createdAt   DateTime        @default(now())
   updatedAt   DateTime        @updatedAt
   instances Instance[]

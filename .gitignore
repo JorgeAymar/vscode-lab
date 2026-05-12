@@ -43,3 +43,4 @@ coder/data/.owner-password
 coder/data/cache/
 coder/bin/coder
 coder/bin/coder.zip
+.gstack/

@@ -7,7 +7,19 @@ const prisma = new PrismaClient();
 const LABS_BASE = process.env.LABS_BASE_PATH || path.join(process.cwd(), '..', 'workspaces');
 
 async function main() {
-  const hashedPassword = await bcrypt.hash(process.env.ADMIN_PASSWORD || 'admin123', 10);
+  // Refuse to seed with a default password. Operators must set a strong
+  // ADMIN_PASSWORD in .env before running `prisma db seed`. This prevents
+  // fresh installs from inheriting the placeholder credential that lived
+  // in the original committed .env (see commit bae534f) and is therefore
+  // public on GitHub.
+  const adminPassword = process.env.ADMIN_PASSWORD;
+  if (!adminPassword || adminPassword.length < 8) {
+    throw new Error(
+      "ADMIN_PASSWORD must be set in .env (min 8 chars). " +
+      "Generate one with: openssl rand -base64 18",
+    );
+  }
+  const hashedPassword = await bcrypt.hash(adminPassword, 10);
 
   const users = [
     { email: 'admin@vscode-lab.com', name: 'Elite Admin', role: 'admin' as const },
