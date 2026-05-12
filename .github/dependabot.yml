@@ -1,5 +1,6 @@
 version: 2
 updates:
+  # Upstream VS Code repo hygiene (kept from microsoft/vscode)
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
@@ -8,3 +9,71 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+
+  # ─── gatekeeper (our Next.js app) ──────────────────────────────────────
+  # Triggered by the LOW finding in the post-Coder security audit:
+  # 3 moderate + 3 low npm advisories. Dependabot opens one PR per outdated
+  # dep, grouped to keep noise down.
+  - package-ecosystem: "npm"
+    directory: "/gatekeeper"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "08:00"
+      timezone: "America/Argentina/Buenos_Aires"
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+      - "gatekeeper"
+    commit-message:
+      prefix: "deps(gatekeeper)"
+      include: "scope"
+    # Group routine non-security bumps so we don't drown in PRs.
+    # Security advisories always get their own dedicated PR (Dependabot
+    # treats security updates separately and ignores groups for them).
+    groups:
+      next-stack:
+        patterns:
+          - "next"
+          - "next-auth"
+          - "@auth/*"
+          - "react"
+          - "react-dom"
+          - "@types/react"
+          - "@types/react-dom"
+        update-types:
+          - "minor"
+          - "patch"
+      prisma:
+        patterns:
+          - "@prisma/*"
+          - "prisma"
+        update-types:
+          - "minor"
+          - "patch"
+      testing:
+        patterns:
+          - "jest"
+          - "ts-jest"
+          - "@testing-library/*"
+          - "jest-environment-jsdom"
+          - "@playwright/test"
+          - "playwright"
+        update-types:
+          - "minor"
+          - "patch"
+      types:
+        patterns:
+          - "@types/*"
+        update-types:
+          - "minor"
+          - "patch"
+      lint:
+        patterns:
+          - "eslint*"
+          - "@eslint/*"
+          - "typescript"
+          - "typescript-eslint"
+        update-types:
+          - "minor"
+          - "patch"
