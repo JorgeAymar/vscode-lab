@@ -11,11 +11,25 @@ export default function ForgotPasswordPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    // Simulating recovery for now as we don't have SMTP configured yet
-    setTimeout(() => {
+    try {
+      const r = await fetch("/api/auth/forgot-password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+      if (r.status === 429) {
+        setMessage("Too many requests. Try again in a few minutes.");
+      } else {
+        // Endpoint always returns 200 with the same generic message regardless
+        // of whether the email exists (anti-enumeration).
+        const data = await r.json().catch(() => ({}));
+        setMessage(data.message || "If that email is in our system, we sent recovery instructions.");
+      }
+    } catch {
+      setMessage("Network error. Try again.");
+    } finally {
       setLoading(false);
-      setMessage("If that email is in our system, we've sent instructions to recover your password.");
-    }, 1500);
+    }
   };
 
   return (

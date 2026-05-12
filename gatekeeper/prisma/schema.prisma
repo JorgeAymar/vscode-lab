@@ -28,6 +28,7 @@ model User {
   logs            UsageLog[]
   conversations   Conversation[]
   todos           Todo[]
+  passwordResets  PasswordReset[]
 
   @@index([role])
   @@index([email])
@@ -47,6 +48,20 @@ model Todo {
   user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, status, createdAt])
+}
+
+model PasswordReset {
+  id        String    @id @default(cuid())
+  userId    String
+  // sha256(token). The plaintext token is only ever in the email link.
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
 }
 
 model Invitation {

@@ -4,6 +4,14 @@ import { PrismaAdapter } from "@auth/prisma-adapter";
 import bcrypt from "bcryptjs";
 import { prisma } from "./prisma";
 import type { Role } from "./types";
+import { checkRateLimit } from "./rate-limit";
+
+class TooManyAttemptsError extends Error {
+  constructor() {
+    super("Too many login attempts. Try again later.");
+    this.name = "TooManyAttemptsError";
+  }
+}
 
 declare module "next-auth" {
   interface Session {
@@ -42,11 +50,30 @@ export const authOptions: NextAuthOptions = {
         email: { label: "Email", type: "email" },
         password: { label: "Password", type: "password" }
       },
-      async authorize(credentials) {
+      async authorize(credentials, req) {
         if (!credentials?.email || !credentials?.password) return null;
+        const email = credentials.email.toLowerCase();
+
+        // Per-account rate limit: 10 attempts / 15 min. Stops brute force
+        // against a single user no matter how many IPs the attacker rotates.
+        const accountKey = `login:account:${email}`;
+        const accountRate = checkRateLimit(accountKey, { limit: 10, windowMs: 15 * 60_000 });
+        if (!accountRate.allowed) {
+          throw new TooManyAttemptsError();
+        }
+
+        // Per-IP rate limit: 20 attempts / 15 min. Stops password spraying
+        // across many accounts from a single source.
+        const ip = (req?.headers?.["x-forwarded-for"] as string | undefined)?.split(",")[0].trim()
+          || (req?.headers?.["x-real-ip"] as string | undefined)
+          || "unknown";
+        const ipRate = checkRateLimit(`login:ip:${ip}`, { limit: 20, windowMs: 15 * 60_000 });
+        if (!ipRate.allowed) {
+          throw new TooManyAttemptsError();
+        }
 
         const user = await prisma.user.findUnique({
-          where: { email: credentials.email }
+          where: { email }
         });
 
         if (!user || !bcrypt.compareSync(credentials.password, user.password)) {
