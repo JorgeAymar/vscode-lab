@@ -3,6 +3,15 @@
 npm-debug.log
 Thumbs.db
 node_modules/
+
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
 .build/
 .vscode/extensions/**/out/
 extensions/**/dist/
@@ -26,3 +35,4 @@ product.overrides.json
 .vscode-test
 vscode-telemetry-docs/
 test-output.json
+/Users/jorgesaymar/Desktop/open-vscode-server/coder/data/
