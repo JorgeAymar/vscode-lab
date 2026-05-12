@@ -133,7 +133,13 @@ export async function POST(req: Request) {
       const rawArgs = tc.function?.arguments ?? {};
       const args =
         typeof rawArgs === "string" ? safeJSON(rawArgs) : rawArgs;
-      const result = await executeTool(fnName, args);
+      // Scope tool execution to the calling user so the LLM cannot exfiltrate
+      // other users' data via list_users / get_project / get_recent_activity.
+      // Admins keep full access.
+      const result = await executeTool(fnName, args, {
+        userId: session.user.id,
+        role: session.user.role,
+      });
       conversation.push({
         role: "tool",
         content: result,

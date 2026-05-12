@@ -101,10 +101,34 @@ function clampLimit(v: unknown, def = 20, max = 100): number {
   return Math.max(1, Math.min(max, n));
 }
 
-export async function executeTool(name: string, args: ToolArgs): Promise<string> {
+// Caller identity injected by /api/chat/route.ts. The LLM never sees this —
+// it's the gatekeeper's enforcement of "scope my queries to my own data".
+export type ToolCaller = {
+  userId: string;
+  role: string;
+};
+
+function isAdmin(caller: ToolCaller): boolean {
+  return caller.role === "admin";
+}
+
+export async function executeTool(
+  name: string,
+  args: ToolArgs,
+  caller: ToolCaller,
+): Promise<string> {
   try {
     switch (name) {
       case "list_users": {
+        // Non-admins only ever see themselves listed (no enumeration of
+        // other users' emails / roles via the AI). Admins see everyone.
+        if (!isAdmin(caller)) {
+          const self = await prisma.user.findUnique({
+            where: { id: caller.userId },
+            select: { id: true, name: true, email: true, role: true, createdAt: true },
+          });
+          return JSON.stringify({ count: self ? 1 : 0, users: self ? [self] : [] });
+        }
         const users = await prisma.user.findMany({
           where: args.role ? { role: String(args.role) } : undefined,
           take: clampLimit(args.limit),
@@ -142,13 +166,25 @@ export async function executeTool(name: string, args: ToolArgs): Promise<string>
             },
           },
         });
-        return JSON.stringify(user ?? { error: "User not found" });
+        if (!user) return JSON.stringify({ error: "User not found" });
+        // Non-admins can only fetch their own record.
+        if (!isAdmin(caller) && user.id !== caller.userId) {
+          return JSON.stringify({ error: "Forbidden" });
+        }
+        return JSON.stringify(user);
       }
 
       case "list_projects": {
+        // Non-admins always see only their own projects, regardless of what
+        // userId arg the LLM passed.
+        const ownerFilter = isAdmin(caller)
+          ? args.userId
+            ? { userId: String(args.userId) }
+            : {}
+          : { userId: caller.userId };
         const projects = await prisma.project.findMany({
           where: {
-            ...(args.userId ? { userId: String(args.userId) } : {}),
+            ...ownerFilter,
             ...(args.status ? { status: String(args.status) } : {}),
           },
           take: clampLimit(args.limit),
@@ -168,16 +204,33 @@ export async function executeTool(name: string, args: ToolArgs): Promise<string>
             user: { select: { id: true, name: true, email: true } },
             instances: true,
             sharedWith: {
-              include: { user: { select: { name: true, email: true } } },
+              include: { user: { select: { id: true, name: true, email: true } } },
             },
           },
         });
-        return JSON.stringify(project ?? { error: "Project not found" });
+        if (!project) return JSON.stringify({ error: "Project not found" });
+        if (!isAdmin(caller)) {
+          const isOwner = project.userId === caller.userId;
+          const isSharedWith = project.sharedWith.some(
+            (s) => s.user.id === caller.userId,
+          );
+          if (!isOwner && !isSharedWith) {
+            return JSON.stringify({ error: "Forbidden" });
+          }
+        }
+        return JSON.stringify(project);
       }
 
       case "get_recent_activity": {
+        // Non-admins only see their own activity. Admins can pass userId arg
+        // to look at anyone (or pass nothing to see global activity).
+        const where = isAdmin(caller)
+          ? args.userId
+            ? { userId: String(args.userId) }
+            : undefined
+          : { userId: caller.userId };
         const logs = await prisma.usageLog.findMany({
-          where: args.userId ? { userId: String(args.userId) } : undefined,
+          where,
           take: clampLimit(args.limit),
           orderBy: { createdAt: "desc" },
           include: {
@@ -189,6 +242,8 @@ export async function executeTool(name: string, args: ToolArgs): Promise<string>
       }
 
       case "get_platform_stats": {
+        // Aggregate counts only. Reveal nothing PII. Allow all callers
+        // (no per-user data exposed, just totals).
         const [users, projects, instances, shares] = await Promise.all([
           prisma.user.count(),
           prisma.project.count(),
